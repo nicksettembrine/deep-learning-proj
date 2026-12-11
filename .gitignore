@@ -52,3 +52,8 @@ hw3-video-script.txt
 backend/model/baseline.pt
 backend/model/loss_curve.png
 hw3/results.md
+hw3/loss_curves.png
+hw3/*.pdf
+
+# Cache made by the cross-validation script, which also needs the raw dataset.
+training/cache/windows_other.npz

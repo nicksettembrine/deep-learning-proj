@@ -43,7 +43,6 @@ export default function Intro({ onDone }) {
         <path ref={pathRef} d={WALK_PATH} />
       </svg>
       <p className="intro-title">Accelerometry Activity Viewer</p>
-      <p className="intro-caption">Left wrist, walking, 4 seconds</p>
     </div>
   )
 }

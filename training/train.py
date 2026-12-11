@@ -24,7 +24,7 @@ import torch
 from sklearn.metrics import confusion_matrix, f1_score
 from torch import nn
 
-from training.data import CLASS_CODES, CLASSES, build_dataset, fit_scaler, scale_and_flatten
+from training.data import CLASS_CODES, CLASSES, build_dataset, fit_scaler, magnitude, scale_and_flatten
 from training.model import ActivityNet, count_parameters
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -45,10 +45,11 @@ def evaluate(model, X, y, loss_fn):
     """Loss, accuracy, macro-F1 and confusion matrix with dropout off and no gradients."""
     model.eval()
     with torch.no_grad():
-        logits = model(X)
+        # In chunks, so convolutional models don't need memory for every window at once.
+        logits = torch.cat([model(X[i:i + 2048]) for i in range(0, len(X), 2048)])
         loss = float(loss_fn(logits, y))
-    pred = logits.argmax(dim=1).numpy()
-    true = y.numpy()
+    pred = logits.argmax(dim=1).cpu().numpy()
+    true = y.cpu().numpy()
     return {
         "loss": loss,
         "accuracy": float((pred == true).mean()),
@@ -76,7 +77,7 @@ def print_epoch(row):
           f"acc train {row['train_acc']:.3f} val {row['val_acc']:.3f}  val macro-F1 {row['val_f1']:.3f}")
 
 
-def train_network(hidden, data, loss_fn, args, on_epoch=print_epoch, should_stop=lambda: False):
+def train_network(hidden, data, loss_fn, args, on_epoch=print_epoch, should_stop=lambda: False, build=None):
     """Train one network; return it at its best-validation-F1 epoch, plus its per-epoch history.
 
     on_epoch(row) is called after every epoch (the app's Train tab uses it for the live curve);
@@ -85,9 +86,15 @@ def train_network(hidden, data, loss_fn, args, on_epoch=print_epoch, should_stop
     HW3 options (off by default, so HW2 training is unchanged):
       args.shift    also train on a time-shifted copy of every window
       args.penalty  weight of the penalty for predicting differently on the two copies
+    HW4: build() returns a different network (the CNN/TCN); without it, the HW2 MLP is built.
     """
     torch.manual_seed(args.seed)                     # same starting point every run
-    model = ActivityNet(data["train"][0].shape[1], N_CLASSES, hidden, args.dropout, args.activation)
+    model = build() if build else ActivityNet(data["train"][0].shape[1], N_CLASSES, hidden, args.dropout, args.activation)
+    # HW4: optionally train on the Mac GPU ("mps"); everything else stays the same.
+    device = torch.device(getattr(args, "device", "cpu"))
+    if device.type != "cpu":
+        model, loss_fn = model.to(device), loss_fn.to(device)
+        data = {name: (X.to(device), y.to(device)) for name, (X, y) in data.items()}
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     X_train, y_train = data["train"]
 
@@ -96,7 +103,7 @@ def train_network(hidden, data, loss_fn, args, on_epoch=print_epoch, should_stop
     for epoch in range(1, args.epochs + 1):
         # ---- One epoch of mini-batch gradient descent ----
         model.train()                                # dropout on
-        order = torch.randperm(len(X_train))         # shuffle so batches differ each epoch
+        order = torch.randperm(len(X_train)).to(X_train.device)   # shuffle so batches differ each epoch
         for start in range(0, len(X_train), args.batch):
             batch = order[start:start + args.batch]
             optimizer.zero_grad()                    # clear gradients from the previous step
@@ -131,15 +138,17 @@ def train_network(hidden, data, loss_fn, args, on_epoch=print_epoch, should_stop
             break
 
     model.load_state_dict(best["state"])
+    model.to("cpu"), loss_fn.to("cpu")              # back to the CPU for evaluation and saving
     model.eval()
     return model, history, best["epoch"]
 
 
-def prepare_data(data_dir=PROJECT / "data" / "physionet", rebuild=False):
+def prepare_data(data_dir=PROJECT / "data" / "physionet", rebuild=False, use_magnitude=False):
     """Steps 1-3 plus class weights: windows, participant split, scaling, and the weighted loss.
 
     Returns a dict with tensors per split, the scaler, the loss function, and counts. The app's
     Train tab reuses this, so experiments see exactly the same data as the saved model.
+    use_magnitude=True turns each window's x, y, z into one magnitude value per sample (HW4).
     """
     # ---- 1. Windows (cached, because reading 32 large CSVs takes a while) ----
     if CACHE.is_file() and not rebuild:
@@ -161,6 +170,8 @@ def prepare_data(data_dir=PROJECT / "data" / "physionet", rebuild=False):
               + "  ".join(f"{CLASSES[c]} {n}" for c, n in zip(CLASS_CODES, counts)))
 
     # ---- 3. Scale with training statistics only, then flatten to 1,200 numbers per window ----
+    if use_magnitude:   # 400 numbers per window instead
+        windows = magnitude(windows)
     mean, std = fit_scaler(windows[masks["train"]])
     data = {name: (torch.from_numpy(scale_and_flatten(windows[m], mean, std)), torch.from_numpy(y[m]))
             for name, m in masks.items()}

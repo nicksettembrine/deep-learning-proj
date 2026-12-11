@@ -1,10 +1,5 @@
 import { useEffect, useRef } from 'react'
-
-// Times are seconds elapsed since the first sample of the session.
-function formatTime(seconds) {
-  const value = Math.round(Math.abs(seconds))
-  return `${seconds < 0 ? '−' : ''}${Math.floor(value / 3600)}:${String(Math.floor(value / 60) % 60).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`
-}
+import { clock as formatTime } from './timeFormat'
 
 export function AnnotationForm({ annotations: a }) {
   const formRef = useRef(null)
@@ -35,6 +30,13 @@ export function AnnotationForm({ annotations: a }) {
 }
 
 export default function AnnotationPanel({ annotations: a, onFocus, highlightedId, onHighlight }) {
+  // No card until there is something to list; the Add annotation button stays in the viewer header.
+  if (!a.loading && !a.error && !a.items.length) return (
+    <>
+      {!a.draft && a.message && !CONFIRMATIONS.includes(a.message) && <p className="viewer-message" role="status">{a.message}</p>}
+      <Toast message={CONFIRMATIONS.includes(a.message) ? a.message : ''} />
+    </>
+  )
   return (
     <section className="annotation-panel" aria-label="Saved annotations">
       <div className="annotation-panel-heading"><h2>Annotations <span>({a.items.length})</span></h2></div>
@@ -46,7 +48,7 @@ export default function AnnotationPanel({ annotations: a, onFocus, highlightedId
       <ul className="annotation-list">
         {a.items.map((item) => <li key={item.id} className={highlightedId === item.id ? 'highlighted-annotation' : ''} onMouseEnter={() => onHighlight(item.id)} onMouseLeave={() => onHighlight(null)} onFocus={() => onHighlight(item.id)} onBlur={() => onHighlight(null)}>
           <div className="annotation-details"><button className="annotation-jump" onClick={() => onFocus(item)} aria-label={`Zoom to ${item.label}`}>{item.label}</button>
-            <span>{formatTime(item.start_seconds)} – {formatTime(item.end_seconds)}</span>
+            <span>{formatTime(item.start_seconds)} to {formatTime(item.end_seconds)}</span>
             {item.note && <p>{item.note}</p>}</div>
           <div className="annotation-actions">
             <button disabled={a.saving} onClick={() => a.edit(item)}>Edit</button>

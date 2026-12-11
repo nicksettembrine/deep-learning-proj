@@ -1,0 +1,3842 @@
+[
+  {
+    "accuracy": 0.9169596970516635,
+    "macro_f1": 0.6341879203906581,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.23271075214538112,
+    "nonstudy_called_driving": 0.40080767289247854,
+    "confusion": [
+      [
+        794,
+        89,
+        41,
+        36,
+        0
+      ],
+      [
+        19,
+        56,
+        21,
+        9,
+        0
+      ],
+      [
+        49,
+        21,
+        26,
+        2,
+        0
+      ],
+      [
+        15,
+        1,
+        4,
+        2514,
+        0
+      ],
+      [
+        461,
+        109,
+        617,
+        794,
+        0
+      ]
+    ],
+    "train_acc": 0.9356517509727627,
+    "val_acc": 0.8296448790530108,
+    "val_f1": 0.5549719544112651,
+    "best_epoch": 24,
+    "minutes": 0.05729638735453288,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.8095728255275347,
+    "macro_f1": 0.5266517294967957,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.17098703888334996,
+    "nonstudy_called_driving": 0.29361914257228316,
+    "confusion": [
+      [
+        461,
+        32,
+        386,
+        64,
+        0
+      ],
+      [
+        44,
+        29,
+        42,
+        7,
+        0
+      ],
+      [
+        17,
+        12,
+        85,
+        9,
+        0
+      ],
+      [
+        5,
+        3,
+        119,
+        2571,
+        0
+      ],
+      [
+        343,
+        64,
+        1010,
+        589,
+        0
+      ]
+    ],
+    "train_acc": 0.9632658850226928,
+    "val_acc": 0.8876006441223833,
+    "val_f1": 0.6883020417052647,
+    "best_epoch": 58,
+    "minutes": 0.09742984771728516,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.8235104669887279,
+    "macro_f1": 0.5804359556699986,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.4734375,
+    "nonstudy_called_driving": 0.309375,
+    "confusion": [
+      [
+        522,
+        167,
+        116,
+        112,
+        0
+      ],
+      [
+        23,
+        89,
+        12,
+        0,
+        0
+      ],
+      [
+        60,
+        39,
+        40,
+        1,
+        0
+      ],
+      [
+        4,
+        14,
+        0,
+        1906,
+        0
+      ],
+      [
+        909,
+        233,
+        184,
+        594,
+        0
+      ]
+    ],
+    "train_acc": 0.9514277582772033,
+    "val_acc": 0.903690596562184,
+    "val_f1": 0.6263945235606649,
+    "best_epoch": 28,
+    "minutes": 0.05745429992675781,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.8543983822042467,
+    "macro_f1": 0.5501981172288692,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3370989606868504,
+    "nonstudy_called_driving": 0.24175327609579755,
+    "confusion": [
+      [
+        617,
+        109,
+        246,
+        35,
+        0
+      ],
+      [
+        80,
+        36,
+        18,
+        1,
+        0
+      ],
+      [
+        41,
+        21,
+        63,
+        13,
+        0
+      ],
+      [
+        11,
+        1,
+        0,
+        2664,
+        0
+      ],
+      [
+        746,
+        265,
+        667,
+        535,
+        0
+      ]
+    ],
+    "train_acc": 0.9229990844697152,
+    "val_acc": 0.9103086779266162,
+    "val_f1": 0.6726717010672638,
+    "best_epoch": 24,
+    "minutes": 0.05255308151245117,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.8325567850902738,
+    "macro_f1": 0.5556399920612786,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3854106835152211,
+    "nonstudy_called_driving": 0.30212521539345205,
+    "confusion": [
+      [
+        627,
+        130,
+        68,
+        163,
+        0
+      ],
+      [
+        20,
+        50,
+        13,
+        43,
+        0
+      ],
+      [
+        88,
+        11,
+        32,
+        13,
+        0
+      ],
+      [
+        17,
+        9,
+        0,
+        2150,
+        0
+      ],
+      [
+        671,
+        223,
+        321,
+        526,
+        0
+      ]
+    ],
+    "train_acc": 0.8507075356216031,
+    "val_acc": 0.881707886140924,
+    "val_f1": 0.533002941098393,
+    "best_epoch": 12,
+    "minutes": 0.034594349066416424,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.8674755016332244,
+    "macro_f1": 0.5135786851402732,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2927400468384075,
+    "nonstudy_called_driving": 0.3198394111743058,
+    "confusion": [
+      [
+        551,
+        153,
+        170,
+        20,
+        0
+      ],
+      [
+        71,
+        23,
+        25,
+        2,
+        0
+      ],
+      [
+        61,
+        23,
+        45,
+        1,
+        0
+      ],
+      [
+        26,
+        2,
+        14,
+        3099,
+        0
+      ],
+      [
+        875,
+        550,
+        608,
+        956,
+        0
+      ]
+    ],
+    "train_acc": 0.8612551988410674,
+    "val_acc": 0.8807973962571196,
+    "val_f1": 0.5718807729789214,
+    "best_epoch": 3,
+    "minutes": 0.026029447714487713,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.8185516680227828,
+    "macro_f1": 0.5791616561398041,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3076368876080692,
+    "nonstudy_called_driving": 0.3753602305475504,
+    "confusion": [
+      [
+        560,
+        236,
+        88,
+        4,
+        0
+      ],
+      [
+        31,
+        65,
+        8,
+        1,
+        0
+      ],
+      [
+        31,
+        44,
+        35,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        1352,
+        0
+      ],
+      [
+        427,
+        104,
+        336,
+        521,
+        0
+      ]
+    ],
+    "train_acc": 0.9723663029869433,
+    "val_acc": 0.8970189701897019,
+    "val_f1": 0.6749135018623003,
+    "best_epoch": 67,
+    "minutes": 0.11572057008743286,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.8313760915386932,
+    "macro_f1": 0.5715524495573021,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3570520965692503,
+    "nonstudy_called_driving": 0.391994917407878,
+    "confusion": [
+      [
+        537,
+        251,
+        171,
+        6,
+        0
+      ],
+      [
+        40,
+        60,
+        21,
+        0,
+        0
+      ],
+      [
+        43,
+        24,
+        70,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        3,
+        2094,
+        0
+      ],
+      [
+        562,
+        78,
+        317,
+        617,
+        0
+      ]
+    ],
+    "train_acc": 0.9684260355029586,
+    "val_acc": 0.9229104679469841,
+    "val_f1": 0.6730487138826213,
+    "best_epoch": 99,
+    "minutes": 0.1299039642016093,
+    "parameters": 81284,
+    "model": "HW2 MLP",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.9250743846361915,
+    "macro_f1": 0.7024122920705749,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2337203432609793,
+    "nonstudy_called_driving": 0.38768298838970217,
+    "confusion": [
+      [
+        827,
+        65,
+        39,
+        29,
+        0
+      ],
+      [
+        15,
+        72,
+        18,
+        0,
+        0
+      ],
+      [
+        51,
+        2,
+        45,
+        0,
+        0
+      ],
+      [
+        10,
+        24,
+        24,
+        2476,
+        0
+      ],
+      [
+        463,
+        226,
+        524,
+        768,
+        0
+      ]
+    ],
+    "train_acc": 0.9229085603112841,
+    "val_acc": 0.8381369016984045,
+    "val_f1": 0.5506487703639149,
+    "best_epoch": 8,
+    "minutes": 0.7964957356452942,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.8414822439526506,
+    "macro_f1": 0.5575444825472291,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2472582253240279,
+    "nonstudy_called_driving": 0.36191425722831505,
+    "confusion": [
+      [
+        461,
+        174,
+        183,
+        125,
+        0
+      ],
+      [
+        23,
+        73,
+        9,
+        17,
+        0
+      ],
+      [
+        33,
+        21,
+        48,
+        21,
+        0
+      ],
+      [
+        0,
+        8,
+        2,
+        2688,
+        0
+      ],
+      [
+        496,
+        192,
+        592,
+        726,
+        0
+      ]
+    ],
+    "train_acc": 0.9787726928895613,
+    "val_acc": 0.9246376811594202,
+    "val_f1": 0.7941270487468687,
+    "best_epoch": 20,
+    "minutes": 1.202215349674225,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.9004830917874396,
+    "macro_f1": 0.7434430816142955,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.25833333333333336,
+    "nonstudy_called_driving": 0.29791666666666666,
+    "confusion": [
+      [
+        691,
+        47,
+        178,
+        1,
+        0
+      ],
+      [
+        1,
+        121,
+        2,
+        0,
+        0
+      ],
+      [
+        59,
+        11,
+        70,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        6,
+        1914,
+        0
+      ],
+      [
+        496,
+        612,
+        240,
+        572,
+        0
+      ]
+    ],
+    "train_acc": 0.9519495304050849,
+    "val_acc": 0.8900404448938322,
+    "val_f1": 0.6665710836968726,
+    "best_epoch": 8,
+    "minutes": 0.809690002600352,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.8895348837209303,
+    "macro_f1": 0.6743343102636558,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.18210573881608677,
+    "nonstudy_called_driving": 0.2480795300497063,
+    "confusion": [
+      [
+        703,
+        8,
+        285,
+        11,
+        0
+      ],
+      [
+        20,
+        64,
+        51,
+        0,
+        0
+      ],
+      [
+        27,
+        9,
+        90,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        14,
+        2662,
+        0
+      ],
+      [
+        403,
+        387,
+        874,
+        549,
+        0
+      ]
+    ],
+    "train_acc": 0.9794728472991857,
+    "val_acc": 0.9513686662783926,
+    "val_f1": 0.8375830367536818,
+    "best_epoch": 31,
+    "minutes": 1.5604219516118367,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.9499126383226558,
+    "macro_f1": 0.7837226628677609,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2768523836875359,
+    "nonstudy_called_driving": 0.4319356691556577,
+    "confusion": [
+      [
+        950,
+        20,
+        17,
+        1,
+        0
+      ],
+      [
+        19,
+        102,
+        5,
+        0,
+        0
+      ],
+      [
+        95,
+        1,
+        42,
+        6,
+        0
+      ],
+      [
+        5,
+        2,
+        1,
+        2168,
+        0
+      ],
+      [
+        482,
+        234,
+        273,
+        752,
+        0
+      ]
+    ],
+    "train_acc": 0.9875140772658277,
+    "val_acc": 0.9381707886140924,
+    "val_f1": 0.7367402900699428,
+    "best_epoch": 53,
+    "minutes": 2.1519912004470827,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.881707886140924,
+    "macro_f1": 0.6498554372587563,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.17062562730010036,
+    "nonstudy_called_driving": 0.31314821010371363,
+    "confusion": [
+      [
+        610,
+        16,
+        264,
+        4,
+        0
+      ],
+      [
+        33,
+        50,
+        38,
+        0,
+        0
+      ],
+      [
+        22,
+        3,
+        104,
+        1,
+        0
+      ],
+      [
+        5,
+        1,
+        120,
+        3015,
+        0
+      ],
+      [
+        510,
+        310,
+        1233,
+        936,
+        0
+      ]
+    ],
+    "train_acc": 0.9780363568391046,
+    "val_acc": 0.9125305126118796,
+    "val_f1": 0.7919109565846807,
+    "best_epoch": 73,
+    "minutes": 2.8268399993578592,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.9113100081366965,
+    "macro_f1": 0.7141828129533274,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.31556195965417866,
+    "nonstudy_called_driving": 0.39481268011527376,
+    "confusion": [
+      [
+        771,
+        41,
+        75,
+        1,
+        0
+      ],
+      [
+        15,
+        77,
+        13,
+        0,
+        0
+      ],
+      [
+        53,
+        18,
+        39,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1353,
+        0
+      ],
+      [
+        438,
+        78,
+        324,
+        548,
+        0
+      ]
+    ],
+    "train_acc": 0.9944553747093543,
+    "val_acc": 0.8988256549232159,
+    "val_f1": 0.734304202625641,
+    "best_epoch": 84,
+    "minutes": 3.2618524193763734,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.8488407106293285,
+    "macro_f1": 0.6314876632296267,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3475222363405337,
+    "nonstudy_called_driving": 0.3411689961880559,
+    "confusion": [
+      [
+        536,
+        183,
+        245,
+        1,
+        0
+      ],
+      [
+        0,
+        90,
+        31,
+        0,
+        0
+      ],
+      [
+        38,
+        3,
+        96,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2097,
+        0
+      ],
+      [
+        547,
+        234,
+        256,
+        537,
+        0
+      ]
+    ],
+    "train_acc": 0.9665325443786982,
+    "val_acc": 0.9578036245604544,
+    "val_f1": 0.8354804797431525,
+    "best_epoch": 40,
+    "minutes": 1.7966263175010682,
+    "parameters": 29060,
+    "model": "CNN, sees 0.25 s",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.9759264268325669,
+    "macro_f1": 0.8400762862969695,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.27763755678950025,
+    "nonstudy_called_driving": 0.4174659262998486,
+    "confusion": [
+      [
+        945,
+        5,
+        5,
+        5,
+        0
+      ],
+      [
+        8,
+        71,
+        26,
+        0,
+        0
+      ],
+      [
+        37,
+        3,
+        58,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2534,
+        0
+      ],
+      [
+        550,
+        40,
+        564,
+        827,
+        0
+      ]
+    ],
+    "train_acc": 0.9974708171206226,
+    "val_acc": 0.8939783839423572,
+    "val_f1": 0.7318287843574556,
+    "best_epoch": 57,
+    "minutes": 2.198258368174235,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.86515697375193,
+    "macro_f1": 0.6768515740258194,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.20189431704885344,
+    "nonstudy_called_driving": 0.5314057826520439,
+    "confusion": [
+      [
+        499,
+        7,
+        301,
+        136,
+        0
+      ],
+      [
+        19,
+        70,
+        16,
+        17,
+        0
+      ],
+      [
+        0,
+        2,
+        97,
+        24,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2696,
+        0
+      ],
+      [
+        405,
+        10,
+        525,
+        1066,
+        0
+      ]
+    ],
+    "train_acc": 0.9886062783661119,
+    "val_acc": 0.9429951690821256,
+    "val_f1": 0.8578608530178848,
+    "best_epoch": 21,
+    "minutes": 1.1454289158185322,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.9336553945249597,
+    "macro_f1": 0.7193677316351106,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.4739583333333333,
+    "nonstudy_called_driving": 0.3359375,
+    "confusion": [
+      [
+        846,
+        29,
+        42,
+        0,
+        0
+      ],
+      [
+        0,
+        124,
+        0,
+        0,
+        0
+      ],
+      [
+        107,
+        19,
+        14,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        6,
+        1915,
+        0
+      ],
+      [
+        910,
+        187,
+        178,
+        645,
+        0
+      ]
+    ],
+    "train_acc": 0.974954937861683,
+    "val_acc": 0.948432760364004,
+    "val_f1": 0.7886248698063408,
+    "best_epoch": 8,
+    "minutes": 0.7348405838012695,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.8867542972699697,
+    "macro_f1": 0.696134557757494,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.20424762765476728,
+    "nonstudy_called_driving": 0.39900587437867147,
+    "confusion": [
+      [
+        657,
+        2,
+        334,
+        14,
+        0
+      ],
+      [
+        12,
+        78,
+        45,
+        0,
+        0
+      ],
+      [
+        20,
+        9,
+        98,
+        11,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2675,
+        0
+      ],
+      [
+        452,
+        50,
+        828,
+        883,
+        0
+      ]
+    ],
+    "train_acc": 0.9883390353201946,
+    "val_acc": 0.965055329062318,
+    "val_f1": 0.8759451188346188,
+    "best_epoch": 18,
+    "minutes": 1.020560129483541,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.9368083867210251,
+    "macro_f1": 0.7629895911373719,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3578403216542217,
+    "nonstudy_called_driving": 0.3871338311315336,
+    "confusion": [
+      [
+        911,
+        57,
+        20,
+        0,
+        0
+      ],
+      [
+        43,
+        81,
+        2,
+        0,
+        0
+      ],
+      [
+        75,
+        4,
+        65,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        4,
+        2160,
+        0
+      ],
+      [
+        623,
+        14,
+        430,
+        674,
+        0
+      ]
+    ],
+    "train_acc": 0.9882975077118935,
+    "val_acc": 0.9370041997200187,
+    "val_f1": 0.7412406372010091,
+    "best_epoch": 17,
+    "minutes": 0.9724307854970297,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.9160055996266916,
+    "macro_f1": 0.7284324215418606,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2723318835731014,
+    "nonstudy_called_driving": 0.5379725660756106,
+    "confusion": [
+      [
+        592,
+        15,
+        283,
+        4,
+        0
+      ],
+      [
+        5,
+        81,
+        35,
+        0,
+        0
+      ],
+      [
+        5,
+        9,
+        115,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        3138,
+        0
+      ],
+      [
+        814,
+        32,
+        535,
+        1608,
+        0
+      ]
+    ],
+    "train_acc": 0.9945324547876069,
+    "val_acc": 0.9694873881204231,
+    "val_f1": 0.8952671684712383,
+    "best_epoch": 39,
+    "minutes": 1.7216616034507752,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.9227013832384052,
+    "macro_f1": 0.7528464749035362,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2824207492795389,
+    "nonstudy_called_driving": 0.37896253602305474,
+    "confusion": [
+      [
+        800,
+        58,
+        29,
+        1,
+        0
+      ],
+      [
+        30,
+        75,
+        0,
+        0,
+        0
+      ],
+      [
+        45,
+        15,
+        50,
+        0,
+        0
+      ],
+      [
+        8,
+        4,
+        0,
+        1343,
+        0
+      ],
+      [
+        392,
+        31,
+        439,
+        526,
+        0
+      ]
+    ],
+    "train_acc": 0.9816669647648005,
+    "val_acc": 0.9470039144835892,
+    "val_f1": 0.8101821372191425,
+    "best_epoch": 10,
+    "minutes": 0.8192331194877625,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.9238181270701596,
+    "macro_f1": 0.7517553684432975,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.4656925031766201,
+    "nonstudy_called_driving": 0.397712833545108,
+    "confusion": [
+      [
+        784,
+        137,
+        44,
+        0,
+        0
+      ],
+      [
+        1,
+        114,
+        6,
+        0,
+        0
+      ],
+      [
+        31,
+        32,
+        74,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2096,
+        0
+      ],
+      [
+        733,
+        67,
+        148,
+        626,
+        0
+      ]
+    ],
+    "train_acc": 0.9970650887573964,
+    "val_acc": 0.9845820935893969,
+    "val_f1": 0.9027138881462919,
+    "best_epoch": 69,
+    "minutes": 2.5481374343236287,
+    "parameters": 29060,
+    "model": "TCN, sees 0.91 s",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.9786313226940763,
+    "macro_f1": 0.8519443305795561,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.33619384149419484,
+    "nonstudy_called_driving": 0.3745583038869258,
+    "confusion": [
+      [
+        950,
+        8,
+        2,
+        0,
+        0
+      ],
+      [
+        5,
+        72,
+        28,
+        0,
+        0
+      ],
+      [
+        29,
+        4,
+        65,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        2531,
+        0
+      ],
+      [
+        666,
+        23,
+        550,
+        742,
+        0
+      ]
+    ],
+    "train_acc": 0.9958657587548638,
+    "val_acc": 0.9235717961914565,
+    "val_f1": 0.751308237212628,
+    "best_epoch": 29,
+    "minutes": 1.3084241151809692,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.8867730313947504,
+    "macro_f1": 0.6956228125330522,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.19042871385842472,
+    "nonstudy_called_driving": 0.5518444666001994,
+    "confusion": [
+      [
+        595,
+        13,
+        207,
+        128,
+        0
+      ],
+      [
+        18,
+        70,
+        18,
+        16,
+        0
+      ],
+      [
+        0,
+        12,
+        89,
+        22,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        2692,
+        0
+      ],
+      [
+        382,
+        68,
+        449,
+        1107,
+        0
+      ]
+    ],
+    "train_acc": 0.997305219364599,
+    "val_acc": 0.9719806763285024,
+    "val_f1": 0.9079520933377471,
+    "best_epoch": 36,
+    "minutes": 1.5433401544888814,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.9301127214170692,
+    "macro_f1": 0.7007320898422683,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.5260416666666666,
+    "nonstudy_called_driving": 0.29270833333333335,
+    "confusion": [
+      [
+        833,
+        79,
+        4,
+        1,
+        0
+      ],
+      [
+        1,
+        123,
+        0,
+        0,
+        0
+      ],
+      [
+        99,
+        24,
+        17,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        6,
+        1915,
+        0
+      ],
+      [
+        1010,
+        209,
+        139,
+        562,
+        0
+      ]
+    ],
+    "train_acc": 0.9750972393511053,
+    "val_acc": 0.9370576339737108,
+    "val_f1": 0.7612728460261162,
+    "best_epoch": 8,
+    "minutes": 0.6965025464693705,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.94211324570273,
+    "macro_f1": 0.7867437915501388,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.30953456845910526,
+    "nonstudy_called_driving": 0.36511522819701764,
+    "confusion": [
+      [
+        874,
+        2,
+        113,
+        18,
+        0
+      ],
+      [
+        29,
+        86,
+        20,
+        0,
+        0
+      ],
+      [
+        28,
+        7,
+        91,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2676,
+        0
+      ],
+      [
+        685,
+        10,
+        710,
+        808,
+        0
+      ]
+    ],
+    "train_acc": 0.9968679227099696,
+    "val_acc": 0.9714618520675598,
+    "val_f1": 0.8886278947169318,
+    "best_epoch": 31,
+    "minutes": 1.394804012775421,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.9187536400698894,
+    "macro_f1": 0.7745941515300312,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.19069500287191268,
+    "nonstudy_called_driving": 0.3871338311315336,
+    "confusion": [
+      [
+        799,
+        0,
+        188,
+        1,
+        0
+      ],
+      [
+        44,
+        78,
+        4,
+        0,
+        0
+      ],
+      [
+        34,
+        0,
+        107,
+        3,
+        0
+      ],
+      [
+        2,
+        0,
+        3,
+        2171,
+        0
+      ],
+      [
+        332,
+        4,
+        731,
+        674,
+        0
+      ]
+    ],
+    "train_acc": 0.9879057924888606,
+    "val_acc": 0.957769482034531,
+    "val_f1": 0.8050704723608761,
+    "best_epoch": 19,
+    "minutes": 1.0105209628740945,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.9591693887074195,
+    "macro_f1": 0.8117345916091024,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.36400133824021413,
+    "nonstudy_called_driving": 0.4389427902308464,
+    "confusion": [
+      [
+        791,
+        18,
+        84,
+        1,
+        0
+      ],
+      [
+        3,
+        88,
+        30,
+        0,
+        0
+      ],
+      [
+        23,
+        6,
+        100,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        7,
+        3132,
+        0
+      ],
+      [
+        1088,
+        45,
+        544,
+        1312,
+        0
+      ]
+    ],
+    "train_acc": 0.9958876583017898,
+    "val_acc": 0.9426362896663955,
+    "val_f1": 0.8431990837900499,
+    "best_epoch": 29,
+    "minutes": 1.3392825643221538,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.9271765663140765,
+    "macro_f1": 0.7850095099659093,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.33789625360230546,
+    "nonstudy_called_driving": 0.31484149855907784,
+    "confusion": [
+      [
+        785,
+        17,
+        85,
+        1,
+        0
+      ],
+      [
+        32,
+        73,
+        0,
+        0,
+        0
+      ],
+      [
+        36,
+        6,
+        68,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1353,
+        0
+      ],
+      [
+        469,
+        75,
+        407,
+        437,
+        0
+      ]
+    ],
+    "train_acc": 0.9826059738866034,
+    "val_acc": 0.9659741041854863,
+    "val_f1": 0.8741769276543212,
+    "best_epoch": 14,
+    "minutes": 0.9236259659131368,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.8771454381210478,
+    "macro_f1": 0.6687402834862404,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.45616264294790343,
+    "nonstudy_called_driving": 0.36086404066073696,
+    "confusion": [
+      [
+        635,
+        140,
+        189,
+        1,
+        0
+      ],
+      [
+        6,
+        90,
+        25,
+        0,
+        0
+      ],
+      [
+        23,
+        22,
+        92,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2096,
+        0
+      ],
+      [
+        718,
+        96,
+        192,
+        568,
+        0
+      ]
+    ],
+    "train_acc": 0.9809704142011835,
+    "val_acc": 0.9791723018663782,
+    "val_f1": 0.8867890691970303,
+    "best_epoch": 30,
+    "minutes": 1.3609312295913696,
+    "parameters": 29060,
+    "model": "TCN, sees 1.81 s",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.9805247497971328,
+    "macro_f1": 0.8709582327882806,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3225643614336194,
+    "nonstudy_called_driving": 0.596668349318526,
+    "confusion": [
+      [
+        941,
+        10,
+        9,
+        0,
+        0
+      ],
+      [
+        2,
+        67,
+        36,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        95,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        11,
+        2522,
+        0
+      ],
+      [
+        639,
+        14,
+        146,
+        1182,
+        0
+      ]
+    ],
+    "train_acc": 0.9975194552529183,
+    "val_acc": 0.9068450849202264,
+    "val_f1": 0.69320728815341,
+    "best_epoch": 35,
+    "minutes": 1.500541333357493,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.9073597529593412,
+    "macro_f1": 0.688633321280806,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2716849451645065,
+    "nonstudy_called_driving": 0.48903290129611166,
+    "confusion": [
+      [
+        676,
+        135,
+        89,
+        43,
+        0
+      ],
+      [
+        15,
+        87,
+        12,
+        8,
+        0
+      ],
+      [
+        7,
+        32,
+        72,
+        12,
+        0
+      ],
+      [
+        5,
+        0,
+        2,
+        2691,
+        0
+      ],
+      [
+        545,
+        106,
+        374,
+        981,
+        0
+      ]
+    ],
+    "train_acc": 0.9983453101361573,
+    "val_acc": 0.9777777777777777,
+    "val_f1": 0.9357482923388696,
+    "best_epoch": 33,
+    "minutes": 1.4670885999997456,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.9388083735909822,
+    "macro_f1": 0.7958911680965292,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.4125,
+    "nonstudy_called_driving": 0.47760416666666666,
+    "confusion": [
+      [
+        831,
+        8,
+        75,
+        3,
+        0
+      ],
+      [
+        4,
+        120,
+        0,
+        0,
+        0
+      ],
+      [
+        72,
+        15,
+        53,
+        0,
+        0
+      ],
+      [
+        7,
+        3,
+        3,
+        1911,
+        0
+      ],
+      [
+        792,
+        29,
+        182,
+        917,
+        0
+      ]
+    ],
+    "train_acc": 0.9614362963665687,
+    "val_acc": 0.9539939332659252,
+    "val_f1": 0.7940702533557427,
+    "best_epoch": 2,
+    "minutes": 0.5340466976165772,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.9496966632962589,
+    "macro_f1": 0.7875184548122454,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.28377767736104836,
+    "nonstudy_called_driving": 0.5630366018978762,
+    "confusion": [
+      [
+        927,
+        2,
+        72,
+        6,
+        0
+      ],
+      [
+        56,
+        65,
+        13,
+        1,
+        0
+      ],
+      [
+        24,
+        9,
+        104,
+        1,
+        0
+      ],
+      [
+        7,
+        0,
+        8,
+        2661,
+        0
+      ],
+      [
+        628,
+        6,
+        333,
+        1246,
+        0
+      ]
+    ],
+    "train_acc": 0.9814966510865899,
+    "val_acc": 0.9274898078043099,
+    "val_f1": 0.7515207785824167,
+    "best_epoch": 5,
+    "minutes": 0.6201683322588603,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.8410017472335469,
+    "macro_f1": 0.614661201599269,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.2125215393452039,
+    "nonstudy_called_driving": 0.5778288340034463,
+    "confusion": [
+      [
+        544,
+        277,
+        167,
+        0,
+        0
+      ],
+      [
+        39,
+        77,
+        10,
+        0,
+        0
+      ],
+      [
+        42,
+        2,
+        99,
+        1,
+        0
+      ],
+      [
+        6,
+        0,
+        2,
+        2168,
+        0
+      ],
+      [
+        370,
+        93,
+        272,
+        1006,
+        0
+      ]
+    ],
+    "train_acc": 0.9983841747049895,
+    "val_acc": 0.9185720951936538,
+    "val_f1": 0.7549689861977946,
+    "best_epoch": 51,
+    "minutes": 1.9465386668841045,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.9246383574428372,
+    "macro_f1": 0.7666866158565162,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.25928404148544665,
+    "nonstudy_called_driving": 0.5573770491803278,
+    "confusion": [
+      [
+        620,
+        13,
+        254,
+        7,
+        0
+      ],
+      [
+        1,
+        94,
+        26,
+        0,
+        0
+      ],
+      [
+        11,
+        1,
+        116,
+        2,
+        0
+      ],
+      [
+        5,
+        0,
+        3,
+        3133,
+        0
+      ],
+      [
+        775,
+        27,
+        521,
+        1666,
+        0
+      ]
+    ],
+    "train_acc": 0.995513809056498,
+    "val_acc": 0.9283970707892596,
+    "val_f1": 0.7936811924246759,
+    "best_epoch": 23,
+    "minutes": 1.1731165011723836,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.9210740439381611,
+    "macro_f1": 0.7708492942574141,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.34870317002881845,
+    "nonstudy_called_driving": 0.5201729106628242,
+    "confusion": [
+      [
+        767,
+        98,
+        21,
+        2,
+        0
+      ],
+      [
+        29,
+        74,
+        2,
+        0,
+        0
+      ],
+      [
+        18,
+        22,
+        70,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1353,
+        0
+      ],
+      [
+        484,
+        30,
+        152,
+        722,
+        0
+      ]
+    ],
+    "train_acc": 0.9922196387050617,
+    "val_acc": 0.957542908762421,
+    "val_f1": 0.8461452724349897,
+    "best_epoch": 13,
+    "minutes": 0.9055223822593689,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.967479674796748,
+    "macro_f1": 0.8690664597395592,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.38373570520965694,
+    "nonstudy_called_driving": 0.5050825921219823,
+    "confusion": [
+      [
+        912,
+        1,
+        51,
+        1,
+        0
+      ],
+      [
+        0,
+        108,
+        13,
+        0,
+        0
+      ],
+      [
+        17,
+        20,
+        98,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        2095,
+        0
+      ],
+      [
+        604,
+        3,
+        172,
+        795,
+        0
+      ]
+    ],
+    "train_acc": 0.9992899408284024,
+    "val_acc": 0.9908033540708683,
+    "val_f1": 0.9446607945998228,
+    "best_epoch": 55,
+    "minutes": 2.1339689016342165,
+    "parameters": 29060,
+    "model": "TCN 1.81 s, centered",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.9129023532593995,
+    "macro_f1": 0.7939768386241491,
+    "activity_called_other": 0.0676223965377333,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.701665825340737,
+    "nonstudy_called_walking": 0.07723372034326098,
+    "nonstudy_called_driving": 0.20949015648662292,
+    "confusion": [
+      [
+        814,
+        4,
+        3,
+        2,
+        137
+      ],
+      [
+        0,
+        63,
+        32,
+        1,
+        9
+      ],
+      [
+        15,
+        0,
+        51,
+        15,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        2447,
+        87
+      ],
+      [
+        153,
+        1,
+        22,
+        415,
+        1390
+      ]
+    ],
+    "train_acc": 0.9049559981472904,
+    "val_acc": 0.734725050916497,
+    "val_f1": 0.6445205464898967,
+    "best_epoch": 41,
+    "minutes": 3.7732131838798524,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.7068965517241379,
+    "macro_f1": 0.6975575578691074,
+    "activity_called_other": 0.2509006690684509,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.7352941176470589,
+    "nonstudy_called_walking": 0.1036889332003988,
+    "nonstudy_called_driving": 0.11116650049850449,
+    "confusion": [
+      [
+        527,
+        9,
+        119,
+        6,
+        282
+      ],
+      [
+        10,
+        66,
+        15,
+        1,
+        30
+      ],
+      [
+        0,
+        1,
+        97,
+        3,
+        22
+      ],
+      [
+        0,
+        0,
+        0,
+        2057,
+        641
+      ],
+      [
+        208,
+        11,
+        89,
+        223,
+        1475
+      ]
+    ],
+    "train_acc": 0.9178824384042618,
+    "val_acc": 0.7884577114427861,
+    "val_f1": 0.7651350026489064,
+    "best_epoch": 46,
+    "minutes": 4.066492235660553,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.8331723027375201,
+    "macro_f1": 0.8055074142614718,
+    "activity_called_other": 0.15136876006441224,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.7270833333333333,
+    "nonstudy_called_walking": 0.1203125,
+    "nonstudy_called_driving": 0.1296875,
+    "confusion": [
+      [
+        567,
+        2,
+        22,
+        0,
+        326
+      ],
+      [
+        4,
+        117,
+        2,
+        0,
+        1
+      ],
+      [
+        10,
+        8,
+        63,
+        0,
+        59
+      ],
+      [
+        0,
+        0,
+        0,
+        1840,
+        84
+      ],
+      [
+        231,
+        9,
+        35,
+        249,
+        1396
+      ]
+    ],
+    "train_acc": 0.9191111382436433,
+    "val_acc": 0.8419516939536391,
+    "val_f1": 0.7302858601806039,
+    "best_epoch": 29,
+    "minutes": 3.0514491478602093,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.8556622851365016,
+    "macro_f1": 0.763130721605716,
+    "activity_called_other": 0.11905965621840242,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.8151830094893809,
+    "nonstudy_called_walking": 0.037957523723452326,
+    "nonstudy_called_driving": 0.12923633077270674,
+    "confusion": [
+      [
+        563,
+        2,
+        66,
+        0,
+        376
+      ],
+      [
+        13,
+        92,
+        11,
+        0,
+        19
+      ],
+      [
+        3,
+        5,
+        84,
+        0,
+        46
+      ],
+      [
+        0,
+        0,
+        0,
+        2646,
+        30
+      ],
+      [
+        84,
+        13,
+        26,
+        286,
+        1804
+      ]
+    ],
+    "train_acc": 0.9136794333200454,
+    "val_acc": 0.7547826086956522,
+    "val_f1": 0.7125054169087914,
+    "best_epoch": 24,
+    "minutes": 1.964459498723348,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.8418753640069889,
+    "macro_f1": 0.7088288053180365,
+    "activity_called_other": 0.06319161327897496,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.6726019529006318,
+    "nonstudy_called_walking": 0.14417001723147616,
+    "nonstudy_called_driving": 0.1585295807007467,
+    "confusion": [
+      [
+        575,
+        27,
+        257,
+        0,
+        129
+      ],
+      [
+        33,
+        91,
+        0,
+        0,
+        2
+      ],
+      [
+        6,
+        0,
+        97,
+        0,
+        41
+      ],
+      [
+        0,
+        2,
+        1,
+        2128,
+        45
+      ],
+      [
+        251,
+        13,
+        30,
+        276,
+        1171
+      ]
+    ],
+    "train_acc": 0.905443580384066,
+    "val_acc": 0.7983505154639176,
+    "val_f1": 0.6695717474190008,
+    "best_epoch": 25,
+    "minutes": 1.8186793367067973,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.7736817545496967,
+    "macro_f1": 0.7117507946700408,
+    "activity_called_other": 0.19692020531964535,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.7380394780863165,
+    "nonstudy_called_walking": 0.12378721980595517,
+    "nonstudy_called_driving": 0.08430913348946135,
+    "confusion": [
+      [
+        543,
+        32,
+        38,
+        0,
+        281
+      ],
+      [
+        13,
+        76,
+        17,
+        0,
+        15
+      ],
+      [
+        14,
+        8,
+        72,
+        0,
+        36
+      ],
+      [
+        1,
+        0,
+        3,
+        2625,
+        512
+      ],
+      [
+        370,
+        37,
+        124,
+        252,
+        2206
+      ]
+    ],
+    "train_acc": 0.9103977584211488,
+    "val_acc": 0.8226729069162767,
+    "val_f1": 0.7315853526641352,
+    "best_epoch": 23,
+    "minutes": 1.7401724497477213,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.7986167615947926,
+    "macro_f1": 0.7809209972027109,
+    "activity_called_other": 0.17615947925142392,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.7853025936599424,
+    "nonstudy_called_walking": 0.08645533141210375,
+    "nonstudy_called_driving": 0.09005763688760807,
+    "confusion": [
+      [
+        509,
+        18,
+        5,
+        1,
+        355
+      ],
+      [
+        0,
+        76,
+        0,
+        0,
+        29
+      ],
+      [
+        36,
+        2,
+        58,
+        0,
+        14
+      ],
+      [
+        0,
+        0,
+        0,
+        1320,
+        35
+      ],
+      [
+        120,
+        29,
+        24,
+        125,
+        1090
+      ]
+    ],
+    "train_acc": 0.9067984324416425,
+    "val_acc": 0.8220633299284985,
+    "val_f1": 0.7446763848214497,
+    "best_epoch": 44,
+    "minutes": 2.9105431040128074,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.8482384823848238,
+    "macro_f1": 0.7356189492858044,
+    "activity_called_other": 0.10990665462210178,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.6848792884371029,
+    "nonstudy_called_walking": 0.15374841168996187,
+    "nonstudy_called_driving": 0.13468869123252858,
+    "confusion": [
+      [
+        572,
+        85,
+        18,
+        0,
+        290
+      ],
+      [
+        1,
+        105,
+        14,
+        0,
+        1
+      ],
+      [
+        2,
+        18,
+        67,
+        0,
+        50
+      ],
+      [
+        1,
+        0,
+        0,
+        2073,
+        24
+      ],
+      [
+        242,
+        24,
+        18,
+        212,
+        1078
+      ]
+    ],
+    "train_acc": 0.8894613863758912,
+    "val_acc": 0.8867558999647763,
+    "val_f1": 0.8192205063228482,
+    "best_epoch": 19,
+    "minutes": 1.5896663983662924,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, + Other",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.8263456856911009,
+    "macro_f1": 0.8679053411161881,
+    "activity_called_other": 0.16391668920746552,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.7895002523977789,
+    "nonstudy_called_walking": 0.10196870267541645,
+    "nonstudy_called_driving": 0.0873296314992428,
+    "confusion": [
+      [
+        801,
+        4,
+        5,
+        0,
+        150
+      ],
+      [
+        0,
+        78,
+        23,
+        0,
+        4
+      ],
+      [
+        2,
+        0,
+        90,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        2,
+        2086,
+        446
+      ],
+      [
+        202,
+        0,
+        42,
+        173,
+        1564
+      ]
+    ],
+    "train_acc": 0.859935155164428,
+    "val_acc": 0.741683638832315,
+    "val_f1": 0.5624984200212086,
+    "best_epoch": 10,
+    "minutes": 1.1443166971206664,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.7928461142563047,
+    "macro_f1": 0.624224961605407,
+    "activity_called_other": 0.14745239320638187,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.7402791625124626,
+    "nonstudy_called_walking": 0.08823529411764706,
+    "nonstudy_called_driving": 0.09720837487537388,
+    "confusion": [
+      [
+        400,
+        134,
+        43,
+        0,
+        366
+      ],
+      [
+        12,
+        71,
+        8,
+        0,
+        31
+      ],
+      [
+        1,
+        33,
+        65,
+        0,
+        24
+      ],
+      [
+        0,
+        0,
+        1,
+        2545,
+        152
+      ],
+      [
+        177,
+        32,
+        117,
+        195,
+        1485
+      ]
+    ],
+    "train_acc": 0.9143107936315757,
+    "val_acc": 0.767363184079602,
+    "val_f1": 0.7643017436521993,
+    "best_epoch": 21,
+    "minutes": 1.6634303053220114,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.7832528180354267,
+    "macro_f1": 0.8025272227939216,
+    "activity_called_other": 0.19227053140096617,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.7911458333333333,
+    "nonstudy_called_walking": 0.090625,
+    "nonstudy_called_driving": 0.08125,
+    "confusion": [
+      [
+        486,
+        10,
+        34,
+        0,
+        387
+      ],
+      [
+        0,
+        123,
+        0,
+        0,
+        1
+      ],
+      [
+        23,
+        8,
+        84,
+        0,
+        25
+      ],
+      [
+        1,
+        0,
+        0,
+        1739,
+        184
+      ],
+      [
+        174,
+        41,
+        30,
+        156,
+        1519
+      ]
+    ],
+    "train_acc": 0.9050700528066908,
+    "val_acc": 0.8007780839682282,
+    "val_f1": 0.6612200244404931,
+    "best_epoch": 36,
+    "minutes": 2.3470844507217405,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.8640040444893832,
+    "macro_f1": 0.7681370563083866,
+    "activity_called_other": 0.10262891809908999,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.7166741979213737,
+    "nonstudy_called_walking": 0.17939448712155445,
+    "nonstudy_called_driving": 0.06507004066877542,
+    "confusion": [
+      [
+        720,
+        1,
+        81,
+        0,
+        205
+      ],
+      [
+        34,
+        81,
+        5,
+        0,
+        15
+      ],
+      [
+        1,
+        7,
+        88,
+        1,
+        41
+      ],
+      [
+        0,
+        0,
+        2,
+        2529,
+        145
+      ],
+      [
+        397,
+        7,
+        79,
+        144,
+        1586
+      ]
+    ],
+    "train_acc": 0.8775259881635031,
+    "val_acc": 0.7381642512077294,
+    "val_f1": 0.6803390299281258,
+    "best_epoch": 13,
+    "minutes": 1.2893056352933248,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.6750145602795574,
+    "macro_f1": 0.5950182827665444,
+    "activity_called_other": 0.2539312754804892,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.83917288914417,
+    "nonstudy_called_walking": 0.0832854681217691,
+    "nonstudy_called_driving": 0.04939689833429064,
+    "confusion": [
+      [
+        430,
+        106,
+        88,
+        0,
+        364
+      ],
+      [
+        29,
+        70,
+        2,
+        0,
+        25
+      ],
+      [
+        15,
+        1,
+        66,
+        0,
+        62
+      ],
+      [
+        2,
+        0,
+        1,
+        1752,
+        421
+      ],
+      [
+        145,
+        4,
+        45,
+        86,
+        1461
+      ]
+    ],
+    "train_acc": 0.9014759561974289,
+    "val_acc": 0.7881786941580756,
+    "val_f1": 0.6585783473297162,
+    "best_epoch": 15,
+    "minutes": 1.3632356802622476,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.8245450303313112,
+    "macro_f1": 0.6489099462034486,
+    "activity_called_other": 0.09122725151656556,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.7203077952492473,
+    "nonstudy_called_walking": 0.11743057878889261,
+    "nonstudy_called_driving": 0.10371361659417866,
+    "confusion": [
+      [
+        443,
+        2,
+        307,
+        1,
+        141
+      ],
+      [
+        1,
+        53,
+        46,
+        0,
+        21
+      ],
+      [
+        4,
+        0,
+        109,
+        0,
+        17
+      ],
+      [
+        0,
+        0,
+        0,
+        2929,
+        212
+      ],
+      [
+        351,
+        3,
+        172,
+        310,
+        2153
+      ]
+    ],
+    "train_acc": 0.9125906072973138,
+    "val_acc": 0.7680707228289132,
+    "val_f1": 0.6702977077963979,
+    "best_epoch": 23,
+    "minutes": 1.7422051509221395,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.8470301057770545,
+    "macro_f1": 0.8187337051460664,
+    "activity_called_other": 0.11757526444263629,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.6923631123919308,
+    "nonstudy_called_walking": 0.21974063400576369,
+    "nonstudy_called_driving": 0.06772334293948126,
+    "confusion": [
+      [
+        715,
+        6,
+        6,
+        1,
+        160
+      ],
+      [
+        30,
+        72,
+        3,
+        0,
+        0
+      ],
+      [
+        40,
+        1,
+        62,
+        0,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        1233,
+        122
+      ],
+      [
+        305,
+        14,
+        14,
+        94,
+        961
+      ]
+    ],
+    "train_acc": 0.8931106946100983,
+    "val_acc": 0.8057201225740551,
+    "val_f1": 0.7773452137841144,
+    "best_epoch": 31,
+    "minutes": 2.2559231479962665,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.7958446251129178,
+    "macro_f1": 0.8218171710813642,
+    "activity_called_other": 0.18729298404095152,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.7941550190597204,
+    "nonstudy_called_walking": 0.12007623888182974,
+    "nonstudy_called_driving": 0.05082592121982211,
+    "confusion": [
+      [
+        590,
+        9,
+        33,
+        0,
+        333
+      ],
+      [
+        0,
+        112,
+        3,
+        0,
+        6
+      ],
+      [
+        4,
+        5,
+        91,
+        0,
+        37
+      ],
+      [
+        1,
+        0,
+        1,
+        1850,
+        246
+      ],
+      [
+        189,
+        4,
+        51,
+        80,
+        1250
+      ]
+    ],
+    "train_acc": 0.9317895872026841,
+    "val_acc": 0.8226488200070448,
+    "val_f1": 0.8077902434726066,
+    "best_epoch": 38,
+    "minutes": 2.484990719954173,
+    "parameters": 29093,
+    "model": "TCN 1.81 s, centered + Other",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  },
+  {
+    "accuracy": 0.9816067081417366,
+    "macro_f1": 0.8975590750645334,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1981,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.270570418980313,
+    "nonstudy_called_driving": 0.6082786471479051,
+    "confusion": [
+      [
+        927,
+        15,
+        16,
+        2,
+        0
+      ],
+      [
+        0,
+        85,
+        20,
+        0,
+        0
+      ],
+      [
+        3,
+        1,
+        94,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        11,
+        2523,
+        0
+      ],
+      [
+        536,
+        79,
+        161,
+        1205,
+        0
+      ]
+    ],
+    "train_acc": 0.9916828793774319,
+    "val_acc": 0.9773546062789501,
+    "val_f1": 0.906460092854176,
+    "best_epoch": 26,
+    "minutes": 1.5621957302093505,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 0,
+    "test_people": [
+      "id4ea159a8",
+      "idf1ce9a0f",
+      "idf540d82b",
+      "idc735fc09"
+    ]
+  },
+  {
+    "accuracy": 0.9734945959855893,
+    "macro_f1": 0.8847312144877135,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2006,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.42073778664007977,
+    "nonstudy_called_driving": 0.43020937188434694,
+    "confusion": [
+      [
+        911,
+        0,
+        32,
+        0,
+        0
+      ],
+      [
+        29,
+        90,
+        3,
+        0,
+        0
+      ],
+      [
+        21,
+        4,
+        98,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        3,
+        2684,
+        0
+      ],
+      [
+        844,
+        100,
+        199,
+        863,
+        0
+      ]
+    ],
+    "train_acc": 0.9940903933434191,
+    "val_acc": 0.9607085346215781,
+    "val_f1": 0.8765192257411253,
+    "best_epoch": 36,
+    "minutes": 1.9462701161702474,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 1,
+    "test_people": [
+      "id8e66893c",
+      "id5993bf4a",
+      "idff99de96",
+      "idc91a49d0"
+    ]
+  },
+  {
+    "accuracy": 0.9265700483091788,
+    "macro_f1": 0.8197724546256584,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1920,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.25833333333333336,
+    "nonstudy_called_driving": 0.4859375,
+    "confusion": [
+      [
+        712,
+        37,
+        165,
+        3,
+        0
+      ],
+      [
+        0,
+        124,
+        0,
+        0,
+        0
+      ],
+      [
+        19,
+        3,
+        118,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1923,
+        0
+      ],
+      [
+        496,
+        272,
+        219,
+        933,
+        0
+      ]
+    ],
+    "train_acc": 0.9954463523384878,
+    "val_acc": 0.974721941354904,
+    "val_f1": 0.8829248470871152,
+    "best_epoch": 42,
+    "minutes": 2.187918317317963,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 2,
+    "test_people": [
+      "id3e3e50c7",
+      "id7c20ee7a",
+      "id687ab496",
+      "ida61e8ddf"
+    ]
+  },
+  {
+    "accuracy": 0.96840242669363,
+    "macro_f1": 0.8529062163932773,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2213,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3370989606868504,
+    "nonstudy_called_driving": 0.4961590600994126,
+    "confusion": [
+      [
+        983,
+        4,
+        18,
+        2,
+        0
+      ],
+      [
+        41,
+        81,
+        11,
+        2,
+        0
+      ],
+      [
+        27,
+        7,
+        103,
+        1,
+        0
+      ],
+      [
+        7,
+        0,
+        5,
+        2664,
+        0
+      ],
+      [
+        746,
+        135,
+        234,
+        1098,
+        0
+      ]
+    ],
+    "train_acc": 0.9952777911627234,
+    "val_acc": 0.9807804309842749,
+    "val_f1": 0.9347495434353813,
+    "best_epoch": 42,
+    "minutes": 2.1434339046478272,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 3,
+    "test_people": [
+      "id00b70b13",
+      "id5308a7d6",
+      "idecc9265e",
+      "id650857ca"
+    ]
+  },
+  {
+    "accuracy": 0.97582993593477,
+    "macro_f1": 0.9170892027171711,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1741,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.28948879954049395,
+    "nonstudy_called_driving": 0.5485353245261344,
+    "confusion": [
+      [
+        945,
+        9,
+        33,
+        1,
+        0
+      ],
+      [
+        1,
+        124,
+        1,
+        0,
+        0
+      ],
+      [
+        36,
+        0,
+        108,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        2174,
+        0
+      ],
+      [
+        504,
+        57,
+        225,
+        955,
+        0
+      ]
+    ],
+    "train_acc": 0.9898643686040248,
+    "val_acc": 0.9612692487167522,
+    "val_f1": 0.8559977650623226,
+    "best_epoch": 30,
+    "minutes": 1.6844743529955546,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 4,
+    "test_people": [
+      "id34e056c8",
+      "id079c763c",
+      "id1f372081",
+      "id86237981"
+    ]
+  },
+  {
+    "accuracy": 0.9540363975734951,
+    "macro_f1": 0.8241111271852176,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 2989,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3549682167949147,
+    "nonstudy_called_driving": 0.5373034459685514,
+    "confusion": [
+      [
+        736,
+        21,
+        137,
+        0,
+        0
+      ],
+      [
+        9,
+        112,
+        0,
+        0,
+        0
+      ],
+      [
+        21,
+        7,
+        102,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3139,
+        0
+      ],
+      [
+        1061,
+        65,
+        257,
+        1606,
+        0
+      ]
+    ],
+    "train_acc": 0.9986915276414786,
+    "val_acc": 0.9629780309194467,
+    "val_f1": 0.8766677920804204,
+    "best_epoch": 69,
+    "minutes": 3.212151519457499,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 5,
+    "test_people": [
+      "id37a54bbf",
+      "idbae5a811",
+      "id82b9735c",
+      "idf5e3678b"
+    ]
+  },
+  {
+    "accuracy": 0.9117168429617575,
+    "macro_f1": 0.7815110445965521,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1388,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.3580691642651297,
+    "nonstudy_called_driving": 0.45749279538904897,
+    "confusion": [
+      [
+        752,
+        12,
+        123,
+        1,
+        0
+      ],
+      [
+        14,
+        87,
+        4,
+        0,
+        0
+      ],
+      [
+        35,
+        4,
+        71,
+        0,
+        0
+      ],
+      [
+        4,
+        9,
+        11,
+        1331,
+        0
+      ],
+      [
+        497,
+        87,
+        169,
+        635,
+        0
+      ]
+    ],
+    "train_acc": 0.9639599356108031,
+    "val_acc": 0.9569406805179163,
+    "val_f1": 0.8679515901089512,
+    "best_epoch": 5,
+    "minutes": 0.815072751045227,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 6,
+    "test_people": [
+      "id1165e00c",
+      "idfc5f05e4",
+      "idabd0c53c",
+      "id9603e9c3"
+    ]
+  },
+  {
+    "accuracy": 0.9545317675398977,
+    "macro_f1": 0.8598577068217053,
+    "activity_called_other": 0.0,
+    "nonstudy_windows": 1574,
+    "nonstudy_called_other": 0.0,
+    "nonstudy_called_walking": 0.4358322744599746,
+    "nonstudy_called_driving": 0.4548919949174079,
+    "confusion": [
+      [
+        852,
+        9,
+        102,
+        2,
+        0
+      ],
+      [
+        0,
+        121,
+        0,
+        0,
+        0
+      ],
+      [
+        28,
+        9,
+        99,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2098,
+        0
+      ],
+      [
+        686,
+        24,
+        148,
+        716,
+        0
+      ]
+    ],
+    "train_acc": 0.9927100591715976,
+    "val_acc": 0.983770624830944,
+    "val_f1": 0.9129488778223048,
+    "best_epoch": 31,
+    "minutes": 1.7669035832087199,
+    "parameters": 28996,
+    "model": "TCN 1.81 s, magnitude",
+    "fold": 7,
+    "test_people": [
+      "id1c7e64ad",
+      "idd80ac2b4",
+      "id8af5374b",
+      "idb221f542"
+    ]
+  }
+]

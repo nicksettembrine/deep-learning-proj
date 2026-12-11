@@ -59,9 +59,17 @@ def build_dataset(raw_dir):
     return np.concatenate(X), np.concatenate(y), np.array(groups)
 
 
+def magnitude(windows):
+    """(n, 400, 3) windows -> (n, 400, 1): the length of (x, y, z) at each sample, in g.
+
+    This does not depend on how the watch is turned on the wrist, so it removes one of the
+    ways people differ (HW4 final model, following Koffman et al. 2024)."""
+    return np.linalg.norm(windows, axis=2, keepdims=True)
+
+
 def fit_scaler(train_windows):
     """Mean and standard deviation of each axis (x, y, z), from training windows only."""
-    flat = train_windows.reshape(-1, 3)        # every sample of every window, 3 columns
+    flat = train_windows.reshape(-1, train_windows.shape[-1])   # every sample of every window, one column per axis
     return flat.mean(axis=0), flat.std(axis=0)
 
 

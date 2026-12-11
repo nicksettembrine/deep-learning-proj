@@ -1,5 +1,5 @@
 :root {
-  /* Apple-style neutrals: off-white page, white cards, near-black text. */
+  /* Neutrals: off-white page, white panels, near-black text. */
   --page: #f5f5f7;
   --card: #ffffff;
   --text: #1d1d1f;
@@ -8,12 +8,23 @@
   --fill: rgb(118 118 128 / 12%);
   --accent: #0071e3;         /* buttons */
   --link: #0066cc;           /* text links */
-  --radius: 18px;
+  /* Design tokens. Every size in App.css uses one of these steps.
+     Text: 12 chart labels, 14 labels and secondary text, 15 body and controls,
+     17 lead text, 21 headings and summary numbers. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  /* Spacing uses only 2, 4, 6, 8, 12, 16, 24, 32 and 40 px. */
+  /* Corners: 6 px on controls, 10 px on panels; 2 to 4 px only on thin bars and swatches. */
+  --radius-control: 6px;
+  --radius: 10px;
   /* Card shadow and hover, measured from apple.com/store. */
   --shadow: 2px 4px 12px rgb(0 0 0 / 8%);
   --shadow-hover: 2px 4px 16px rgb(0 0 0 / 16%);
   --ease: cubic-bezier(0, 0, .5, 1);
-  --gap: 24px;               /* space between cards */
+  --gap: 24px;               /* space between panels */
 
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
   color: var(--text);

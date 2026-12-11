@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import Plot from 'react-plotly.js'
 
 import ArchitectureDiagram from './ArchitectureDiagram'
-import { pct, PLOT_LAYOUT, TRAIN_COLOR, VAL_COLOR } from './chartStyle'
+import DilationDiagram from './DilationDiagram'
+import { pct, PLOT_LAYOUT } from './chartStyle'
 
 // Training report written by training/train.py and served by GET /api/model.
-export default function ModelPanel({ active, onOpenParticipant }) {
+export default function ModelPanel({ active }) {
   const [report, setReport] = useState(null)
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
-  const [section, setSection] = useState('results')
+  const [section, setSection] = useState('hw4')
 
   useEffect(() => {
     if (!active || report) return
@@ -30,11 +31,11 @@ export default function ModelPanel({ active, onOpenParticipant }) {
   )
   if (!report) return <div className="skeleton skeleton-card" role="status" aria-label="Loading model report" />
 
-  const { mlp, baseline, classes, split, n_windows: n, per_person: people } = report
+  const { mlp, baseline, classes, split } = report
   const cfg = mlp.config
   const models = [
     ['MLP', `${cfg.n_inputs.toLocaleString()} → ${cfg.hidden.join(' → ')} → ${cfg.n_classes}`, mlp],
-    ['Logistic regression (baseline)', `${baseline.config.n_inputs.toLocaleString()} → ${baseline.config.n_classes}`, baseline],
+    ['Logistic regression', `${baseline.config.n_inputs.toLocaleString()} → ${baseline.config.n_classes}`, baseline],
   ]
   return (
     <>
@@ -44,82 +45,36 @@ export default function ModelPanel({ active, onOpenParticipant }) {
         ))}
       </div>
 
-      {section === 'results' && <>
-        <section className="chart-panel model-card" aria-label="Results">
-          <h2>Results</h2>
+      {section === 'hw4' && <Hw4Comparison />}
+      {section === 'hw3' && <Hw3Experiment />}
+      {section === 'hw2' && <>
+        <section className="chart-panel model-card" aria-label="HW2 baseline">
+          <h2>HW2 baseline: MLP</h2>
+          <ArchitectureDiagram inputs={cfg.n_inputs} hidden={cfg.hidden} dropout={cfg.dropout} />
           <div className="table-scroll">
             <table className="metrics-table">
-              <thead><tr><th>Model</th><th>Train acc.</th><th>Val acc.</th>
-                <th>Test acc.</th><th>Test error</th><th>Test macro-F1</th></tr></thead>
+              <thead><tr><th>Model</th><th>Train acc.</th><th>Val acc.</th><th>Test acc.</th><th>Test macro-F1</th></tr></thead>
               <tbody>{models.map(([name, , m]) => (
                 <tr key={name}><td>{name}</td><td>{pct(m.scores.train.accuracy)}</td>
                   <td>{pct(m.scores.val.accuracy)}</td><td>{pct(m.scores.test.accuracy)}</td>
-                  <td><strong>{pct(1 - m.scores.test.accuracy)}</strong></td><td>{m.scores.test.macro_f1.toFixed(3)}</td></tr>
+                  <td><strong>{m.scores.test.macro_f1.toFixed(3)}</strong></td></tr>
               ))}</tbody>
             </table>
           </div>
-          <p className="model-note">Test set: {split.test.length} participants not used in training ({n.test.toLocaleString()} windows).
-            Macro-F1 is the mean F1 score across the four activities.</p>
+          <p className="model-note">The input is the raw window ({cfg.n_inputs.toLocaleString()} values). Participants are split {split.train.length} / {split.val.length} / {split.test.length} for training, validation and test.</p>
         </section>
 
-        <section className="chart-panel model-card" aria-label="Test confusion matrix">
+        <section className="chart-panel model-card" aria-label="HW2 confusion matrix">
           <h2>Test confusion matrix (MLP)</h2>
           <ConfusionMatrix confusion={mlp.scores.test.confusion} classes={classes} />
-          <p className="model-note">Rows: true activity. Columns: predicted activity. Percentages are per row.</p>
-        </section>
-
-        <section className="chart-panel model-card" aria-label="Test participants">
-          <h2>Test participants</h2>
-          <div className="table-scroll">
-            <table className="metrics-table">
-              <thead><tr><th>Participant</th><th>Windows</th><th>Agreement</th></tr></thead>
-              <tbody>
-                {people.map((p) => (
-                  <tr key={p.id}>
-                    <td><button className="link-button" onClick={() => onOpenParticipant(p.id)}
-                      aria-label={`Open ${p.id} in the Data Viewer`}>{p.id}</button></td>
-                    <td>{p.scored_windows.toLocaleString()}</td><td>{pct(p.accuracy)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="model-note">Non-overlapping windows, as in the Data Viewer.</p>
+          <p className="model-note">Rows are the true activity and columns the prediction. Percentages are per row.</p>
         </section>
       </>}
-
-      {section === 'architecture' && (
-        <section className="chart-panel model-card" aria-label="Architecture">
-          <h2>Architecture</h2>
-          <ArchitectureDiagram inputs={cfg.n_inputs} hidden={cfg.hidden} dropout={cfg.dropout} />
-          <dl className="spec-list">
-            <div><dt>Task</dt><dd>Classify 4-second windows as walking, descending stairs, ascending stairs, or driving.</dd></div>
-            <div><dt>Input</dt><dd>Raw left-wrist signal, 400 samples × 3 axes (1,200 values), standardized per axis using training data.</dd></div>
-            <div><dt>Training</dt><dd>Adam, learning rate {cfg.lr}, batch size {cfg.batch}; cross-entropy weighted by inverse class frequency.</dd></div>
-            <div><dt>Early stopping</dt><dd>Best validation macro-F1 (epoch {cfg.best_epoch}).</dd></div>
-            <div><dt>Baseline</dt><dd>Logistic regression ({models[1][1]}), same training.</dd></div>
-            <div><dt>Split</dt><dd>By participant: {split.train.length} / {split.val.length} / {split.test.length} (train / validation / test), {n.train.toLocaleString()} / {n.val.toLocaleString()} / {n.test.toLocaleString()} windows.</dd></div>
-          </dl>
-        </section>
-      )}
-
-      {section === 'training' && (
-        <section className="chart-panel model-card" aria-label="Loss versus epoch">
-          <h2>Loss vs. epoch</h2>
-          <div className="model-plots">
-            {models.map(([name, layers, m]) => <LossCurve key={name} title={`${name} (${layers})`}
-              history={m.history} bestEpoch={m.config.best_epoch} />)}
-          </div>
-          <p className="model-note">Dashed line: epoch kept.</p>
-        </section>
-      )}
-
-      {section === 'hw3' && <Hw3Experiment />}
     </>
   )
 }
 
-const SECTIONS = [['results', 'Results'], ['architecture', 'Architecture'], ['training', 'Training'], ['hw3', 'HW3 experiment']]
+const SECTIONS = [['hw4', 'Final model'], ['hw3', 'HW3 experiment'], ['hw2', 'HW2 baseline']]
 const HW3_MODELS = ['HW2 model', 'Shift only', 'Shift + penalty']
 
 // HW3: the HW2 network trained three ways, three seeds each (training/hw3_experiment.py).
@@ -145,40 +100,16 @@ function Hw3Experiment() {
     const sd = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length)
     return { mean, sd }
   }
-  const fmt = ({ mean, sd }, percent = true) => percent
-    ? `${(mean * 100).toFixed(1)} ± ${(sd * 100).toFixed(1)}%` : `${mean.toFixed(2)} ± ${sd.toFixed(2)}`
-  const keptValLoss = (r) => r.history.val_loss[r.best_epoch - 1]
   const flips = HW3_MODELS.map((name) => stat(name, (r) => r.flip_rate))
 
   return (
     <>
-      <section className="chart-panel model-card" aria-label="HW3 setup">
+      <section className="chart-panel model-card" aria-label="HW3 experiment">
         <h2>HW3 experiment</h2>
-        <dl className="spec-list">
-          <div><dt>Question</dt><dd>Does penalizing the network for changing its prediction when a window is shifted in time reduce overfitting?</dd></div>
-          <div><dt>Shift</dt><dd>Each training window is rotated in time by a random amount (0 to 4 s); the end wraps around to the start.</dd></div>
-          <div><dt>Models</dt><dd>HW2 model; Shift only (also trained on the shifted copy); Shift + penalty (adds the squared difference between the two predicted probability lists, weight 1.0).</dd></div>
-          <div><dt>Controls</dt><dd>Same network, data split, optimizer and early stopping as HW2. Each model trained 3 times (seeds 7400–7402).</dd></div>
-          <div><dt>Changed after shift</dt><dd>How often the predicted activity of a test window changes when the window is shifted (5 random shifts per window).</dd></div>
-        </dl>
-      </section>
-
-      <section className="chart-panel model-card" aria-label="HW3 results">
-        <h2>Results (mean ± SD over 3 runs)</h2>
-        <div className="table-scroll">
-          <table className="metrics-table">
-            <thead><tr><th>Model</th><th>Test acc.</th><th>Test macro-F1</th><th>Train − val gap</th>
-              <th>Changed after shift</th><th>Val loss at kept epoch</th></tr></thead>
-            <tbody>{HW3_MODELS.map((name) => (
-              <tr key={name}><td>{name}</td>
-                <td>{fmt(stat(name, (r) => r.test_acc))}</td>
-                <td>{fmt(stat(name, (r) => r.test_macro_f1), false)}</td>
-                <td>{fmt(stat(name, (r) => r.train_acc - r.val_acc))}</td>
-                <td><strong>{fmt(stat(name, (r) => r.flip_rate))}</strong></td>
-                <td>{fmt(stat(name, keptValLoss), false)}</td></tr>
-            ))}</tbody>
-          </table>
-        </div>
+        <p className="model-lead">HW3 trained the MLP on randomly time-shifted copies of each window, with a penalty whenever the
+          prediction changed after the shift. The penalty lowered the share of test windows whose prediction changed from
+          {' '}{(flips[0].mean * 100).toFixed(1)}% to {(flips[2].mean * 100).toFixed(1)}%. Test accuracy and overfitting stayed about the same,
+          which led to the convolutional models in HW4.</p>
         <Plot
           data={[{
             type: 'bar', x: HW3_MODELS, y: flips.map((f) => f.mean * 100),
@@ -187,48 +118,157 @@ function Hw3Experiment() {
           }]}
           layout={{
             ...PLOT_LAYOUT,
-            title: { text: 'Test windows whose prediction changed after a shift', font: { size: 13, color: '#1D1D1F' } },
+            title: { text: 'Test windows whose prediction changed after a shift', font: { size: 14, color: '#1D1D1F' } },
             yaxis: { title: { text: 'Predictions that change (%)' }, gridcolor: '#F0F0F2', zeroline: false, rangemode: 'tozero' },
             margin: { l: 60, r: 16, t: 40, b: 50 }, bargap: 0.5,
           }}
           useResizeHandler className="model-plot hw3-bars" config={{ displaylogo: false, responsive: true }}
         />
-      </section>
-
-      <section className="chart-panel model-card" aria-label="HW3 loss curves">
-        <h2>Loss vs. epoch (seed 7400)</h2>
-        <div className="model-plots hw3-curves">
-          {HW3_MODELS.map((name) => {
-            const run = runs.find((r) => r.model === name && r.seed === 7400)
-            return <LossCurve key={name} title={name} history={run.history} bestEpoch={run.best_epoch} />
-          })}
-        </div>
-        <p className="model-note">Dashed line: epoch kept. Losses are measured on unshifted windows for all three models.</p>
+        <p className="model-note">Mean over 3 training runs. Error bars show one standard deviation.</p>
       </section>
     </>
   )
 }
 
-function LossCurve({ title, history, bestEpoch }) {
+const HW4_MODELS = [
+  // name in results.json, label shown in the table
+  ['HW2 MLP', 'MLP (baseline)'],
+  ['CNN, sees 0.25 s', 'CNN 0.25 s'],
+  ['TCN, sees 0.91 s', 'TCN 0.91 s'],
+  ['TCN, sees 1.81 s', 'TCN 1.81 s'],
+  ['TCN 1.81 s, magnitude', 'TCN 1.81 s, magnitude (final)'],
+]
+// The app uses the seed-7400 weights of the final model (training/hw4_experiment.py).
+const FINAL = 'TCN 1.81 s, magnitude'
+const CROSSVAL_MODELS = [
+  // name in crossval.json, label, whether the model has an "Other" class for non-study time
+  ['HW2 MLP', 'MLP (baseline)', false],
+  ['CNN, sees 0.25 s', 'CNN 0.25 s', false],
+  ['TCN, sees 0.91 s', 'TCN 0.91 s', false],
+  ['TCN, sees 1.81 s', 'TCN 1.81 s', false],
+  ['TCN 1.81 s, centered', 'TCN 1.81 s, centered', false],
+  ['TCN 1.81 s, + Other', 'TCN 1.81 s + Other', true],
+  ['TCN 1.81 s, centered + Other', 'TCN 1.81 s, centered + Other', true],
+  ['TCN 1.81 s, magnitude', 'TCN 1.81 s, magnitude (final)', false],
+]
+const ACTIVITY_NAMES = ['Walking', 'Descending stairs', 'Ascending stairs', 'Driving']
+
+// HW4: the HW2 MLP against three 1D CNNs that differ only in dilation (training/hw4_experiment.py).
+function Hw4Comparison() {
+  const [runs, setRuns] = useState(null)
+  const [examples, setExamples] = useState(null)
+  const [folds, setFolds] = useState(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    const get = (url) => fetch(url).then(async (response) => {
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.detail ?? 'HW4 results unavailable. Start the backend and retry.')
+      return body
+    })
+    get('/api/hw4').then(setRuns).catch((failure) => setError(failure.message))
+    get('/api/hw4/examples').then(setExamples).catch(() => {})
+    get('/api/hw4/crossval').then(setFolds).catch(() => {})
+  }, [])
+  if (error) return <div className="viewer-message" role="alert"><p>{error}</p></div>
+  if (!runs) return <div className="skeleton skeleton-card" role="status" aria-label="Loading HW4 results" />
+
+  const of = (name) => runs.filter((r) => r.model === name)
+  const finalRun = runs.find((r) => r.model === FINAL && r.seed === 7400)
+  const stat = (name, value, rows = runs) => {
+    const values = rows.filter((r) => r.model === name).map(value)
+    const mean = values.reduce((a, b) => a + b, 0) / values.length
+    return { mean, sd: Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length) }
+  }
+  const fmt = ({ mean, sd }, percent = true) => percent
+    ? `${(mean * 100).toFixed(1)} ± ${(sd * 100).toFixed(1)}%` : `${mean.toFixed(2)} ± ${sd.toFixed(2)}`
+
   return (
-    <Plot
-      data={[
-        { x: history.epoch, y: history.train_loss, name: 'Training loss', mode: 'lines', line: { color: TRAIN_COLOR, width: 1.5 } },
-        { x: history.epoch, y: history.val_loss, name: 'Validation loss', mode: 'lines', line: { color: VAL_COLOR, width: 1.5 } },
-      ]}
-      layout={{
-        ...PLOT_LAYOUT,
-        title: { text: title, font: { size: 13, color: '#1D1D1F' } },
-        xaxis: { title: { text: 'Epoch' }, gridcolor: '#F0F0F2', zeroline: false },
-        yaxis: { title: { text: 'Weighted cross-entropy' }, gridcolor: '#F0F0F2', zeroline: false, rangemode: 'tozero' },
-        shapes: [{ type: 'line', x0: bestEpoch, x1: bestEpoch, yref: 'paper', y0: 0, y1: 1,
-          line: { dash: 'dash', color: '#8E8E93', width: 1 } }],
-        legend: { orientation: 'h', y: -0.28 }, margin: { l: 60, r: 16, t: 40, b: 70 },
-      }}
-      useResizeHandler className="model-plot" config={{ displaylogo: false, responsive: true }}
-    />
+    <>
+      <section className="chart-panel model-card" aria-label="Final model">
+        <h2>Final model: TCN</h2>
+        <p className="model-lead">In this dataset a step takes about 0.5 s and a stride about 1 s. The question was whether the network needs to see a full stride to separate walking from stair climbing. The convolutional models share the same layers and about 29,000 weights. Only the dilation differs, which sets how much time each model sees. The final model reads the magnitude of the acceleration (the length of x, y, z) at each sample instead of the three axes, so its input does not depend on how the watch sits on the wrist.</p>
+        <h3 className="train-subheading">What each model sees</h3>
+        <DilationDiagram />
+        <p className="model-note">One output of the final block, traced back to the input. Each block reads 7 points from the row below, spaced by its dilation.</p>
+      </section>
+
+      <section className="chart-panel model-card" aria-label="HW4 results">
+        <h2>Test results</h2>
+        <div className="table-scroll">
+          <table className="metrics-table">
+            <thead><tr><th>Model</th><th>Weights</th><th>Test accuracy</th><th>Test macro-F1</th>
+              <th>Overfitting (train − val)</th></tr></thead>
+            <tbody>{HW4_MODELS.map(([name, label]) => of(name).length > 0 && (
+              <tr key={name} className={name === FINAL ? 'is-final' : undefined}><td>{label}</td>
+                <td>{of(name)[0].parameters.toLocaleString()}</td>
+                <td>{fmt(stat(name, (r) => r.test_acc))}</td>
+                <td>{fmt(stat(name, (r) => r.test_macro_f1), false)}</td>
+                <td>{fmt(stat(name, (r) => r.train_acc - r.val_acc))}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="model-note">Mean ± SD over 3 training runs, on five held-out test participants (4,970 windows). Macro-F1 averages the F1 score across the four activities, so stair climbing is weighted equally with driving.</p>
+      </section>
+
+      {folds && (
+        <section className="chart-panel model-card" aria-label="Cross-validation results">
+          <h2>Cross-validation across all 32 participants</h2>
+          <div className="table-scroll">
+            <table className="metrics-table">
+              <thead><tr><th>Model</th><th>Test accuracy</th><th>Test macro-F1</th>
+                <th>Non-study time called Other</th></tr></thead>
+              <tbody>{CROSSVAL_MODELS.map(([name, label, other]) => folds.some((r) => r.model === name) && (
+                <tr key={name} className={name === FINAL ? 'is-final' : undefined}><td>{label}</td>
+                  <td>{fmt(stat(name, (r) => r.accuracy, folds))}</td>
+                  <td>{fmt(stat(name, (r) => r.macro_f1, folds), false)}</td>
+                  <td>{other ? fmt(stat(name, (r) => r.nonstudy_called_other, folds)) : 'n/a'}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p className="model-note">Mean ± SD over 8 folds. Each fold tests on 4 participants, validates on 4 others and trains on the remaining 24, so every participant is tested once. Accuracy and macro-F1 are on the four activities. The Other models add a fifth class trained on non-study time.</p>
+        </section>
+      )}
+
+      <section className="chart-panel model-card" aria-label="Final model confusion matrix">
+        <h2>Test confusion matrix (TCN, final)</h2>
+        <ConfusionMatrix confusion={finalRun.test_confusion} classes={ACTIVITY_NAMES} />
+        <p className="model-note">The weights used in the app. Rows are the true activity and columns the prediction. Percentages are per row.</p>
+      </section>
+
+      {examples && (
+        <section className="chart-panel model-card" aria-label="Example predictions">
+          <h2>Example test windows (TCN, final)</h2>
+          <p className="model-note">4-second windows from test participants. The incorrect examples are the four most common errors.</p>
+          <h3 className="train-subheading">Correct</h3>
+          <div className="example-grid">{examples.right.map((e, i) => <ExampleWindow key={i} example={e} />)}</div>
+          <h3 className="train-subheading">Incorrect</h3>
+          <div className="example-grid">{examples.wrong.map((e, i) => <ExampleWindow key={i} example={e} />)}</div>
+        </section>
+      )}
+    </>
   )
 }
+
+function ExampleWindow({ example }) {
+  const right = example.true === example.pred
+  return (
+    <figure className="example">
+      <Plot
+        data={[{ x: example.vm.map((_, i) => i / 50), y: example.vm, mode: 'lines', line: { color: '#48484A', width: 1 },
+          hovertemplate: '%{x:.2f} s: %{y:.2f} g<extra></extra>' }]}
+        layout={{ ...PLOT_LAYOUT, margin: { l: 34, r: 8, t: 6, b: 28 },
+          xaxis: { gridcolor: '#F0F0F2', zeroline: false, ticksuffix: ' s' }, yaxis: { gridcolor: '#F0F0F2', zeroline: false } }}
+        useResizeHandler className="example-plot" config={{ displayModeBar: false, responsive: true }}
+      />
+      <figcaption>
+        <strong>{right ? example.true : `${example.true}, predicted as ${example.pred.toLowerCase()}`}</strong>
+        <span>Predicted {example.pred.toLowerCase()} ({Math.round(Math.max(...example.probs) * 100)}%)</span>
+        {example.count && <span>{example.count.toLocaleString()} test windows had this error</span>}
+      </figcaption>
+    </figure>
+  )
+}
+
 
 // Rows = true activity, columns = predicted; colored by row percentage.
 export function ConfusionMatrix({ confusion, classes }) {

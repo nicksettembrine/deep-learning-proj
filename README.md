@@ -1,95 +1,94 @@
 # Accelerometry Activity Viewer
 
-This is my DS 7400 project. It's a web app for looking at accelerometer data from the wrist,
-hip, and ankles, with a small neural network that guesses the activity from the left-wrist
-signal: walking, going down stairs, going up stairs, or driving. The trained model and the data
-for five test participants are included, so you don't need to download the dataset to run it.
+This is my DS 7400 project. It's a web app that takes accelerometer data from the left wrist,
+where a smartwatch is worn, and uses a neural network to label each 4 seconds as walking,
+descending stairs, ascending stairs, or driving. The idea is a tool for rehabilitation and research: a
+patient wears a watch during normal life, and a physical therapist or researcher can see how much
+they walked and used stairs. It's a research prototype trained on 32 healthy adults, so it hasn't
+been tested on patients.
+
+The trained models and the data for five test participants are included, so you don't need to
+download the dataset to run the app.
+
+Final report: [hw4/HW4 final report.pdf](hw4/HW4%20final%20report.pdf). The demo video was
+submitted on Canvas.
 
 ## Data
 
-The data come from a PhysioNet dataset of 32 healthy adults who wore four ActiGraph sensors
+The data come from a PhysioNet dataset of 32 healthy adults who wore ActiGraph GT3X+ sensors
 while walking outside, climbing stairs, and driving. Each sensor records x, y, and z
-acceleration at 100 Hz, and every sample is labeled with the activity.
+acceleration at 100 Hz, and every sample is labeled with the activity. The dataset has sensors
+on the wrist, hip, and both ankles, but all of my models use only the left wrist.
 
 ## What the app does
 
-- Data Viewer: look through each test participant's signals and activity labels, add
-  annotations, and click Run model to see the model's guesses under the real labels.
-- Model: the network diagram, results, loss curves, and the Homework 3 experiment.
-- Train: change the network's settings and retrain it while watching the loss (the two
-  optional challenges from Homework 2).
+The app is for clinicians and researchers and has four tabs:
 
-Annotations are saved with a FastAPI backend and a SQLite database.
+- Overview: what the app is for, and the data source.
+- Data Viewer: pick a test participant or drag in your own CSV file, see the wrist signal and
+  the true activity labels, pick a model (the HW4 TCN, the HW2 MLP, or both at once), and click
+  Run model. The predictions appear under the true labels, with probabilities on hover, and a
+  summary shows minutes in each activity, which you can download as a CSV file. Previous and
+  Next (or the left and right arrow keys) step through each stretch the model got wrong (or
+  where the two models disagree). Clicking any stretch of the predicted band, or stepping to it,
+  shows when it was, how sure the model was on average, and how many of its windows match the
+  labels. When you zoom in, a strip under the plot shows the whole recording, and you can drag
+  its box to move along it. You can also add annotations, which are saved in a SQLite database.
+  The Quick start guide walks through each of these steps.
+- Model: the final TCN (an animated diagram of how much of a walking window each convolution
+  model sees, test results for every model, the cross-validation results, its confusion matrix,
+  and example windows), a
+  summary of the Homework 3 experiment, and the HW2 baseline.
+- Train: change the HW2 MLP's settings and retrain it while watching the loss. The TCN is
+  trained offline with the script below, so it isn't on this tab.
 
-## Homework 2 model (the Homework 3 baseline)
+Uploaded files need columns named x, y, and z with acceleration in g at 100 Hz, and an optional
+activity column. Two example files are in `public/examples/` and linked in the app. The app
+explains what is wrong if a file doesn't fit (wrong columns, too short, not numbers, wrong units).
 
-The model is a small MLP. It takes a raw 4-second window of the wrist signal (400 samples
-x 3 axes = 1,200 numbers), has two hidden layers of 64 units with ReLU and dropout, and has
-4 outputs, one per activity.
+## Final model (Homework 4)
 
-```
-1,200 inputs -> 64 (ReLU, dropout) -> 64 (ReLU, dropout) -> 4 outputs
-```
+The final model is a temporal convolutional network (TCN): a 1D CNN that slides small filters
+along the signal, with dilation and residual connections. A step takes about 0.5 seconds in
+this data, so a full stride (left and right step) takes about 1 second. I wanted to know whether
+the network needs to see a whole stride to tell walking from stairs, so I trained three CNNs
+that are identical (same layers, same 29,060 weights) except for the dilation, which sets how much
+time each one sees. Then I gave the best one the magnitude of the acceleration (the length of
+x, y, z at each sample) instead of the three axes. The magnitude doesn't change when the watch
+is turned a different way on the wrist. Each model was trained three times with the same split,
+loss, and training setup as Homework 2.
 
-I trained it with Adam and a class-weighted cross-entropy loss, and kept the epoch with the
-best validation macro-F1. I split the data by person: 22 for training, 5 for validation, and
-5 for testing. It gets 89.7% test accuracy, compared with 85.2% for logistic regression.
-
-## Homework 3
-
-Where to find the Homework 3 parts:
-
-- Experiment summary: [hw3/HW3 experiment summary.pdf](hw3/HW3%20experiment%20summary.pdf)
-- Experiment code: `training/hw3_experiment.py` (the shift and penalty are in `training/train.py`)
-- Results: `hw3/results.json` and `hw3/loss_curves.png`, also shown in the app under Model, HW3 experiment
-- Demo video: submitted on Canvas
-
-The HW2 model overfits. It gets about 97% on the training people and 87% on the validation
-people, and the validation loss goes up almost right away. My guess was that it was
-memorizing where in the window things happen, since every input has its own weights. When I
-shifted test windows in time, it changed its answer about 12% of the time even though the
-activity was the same.
-
-So during training I shift each window by a random amount (0 to 4 seconds, wrapping the end
-around to the start) and add a penalty to the loss when the prediction on the shifted window
-is different from the original. The penalty is the squared difference between the two sets of
-probabilities. I hoped this would make the model focus on the movement instead of the timing
-and overfit less.
-
-I compared three versions and trained each one three times:
-
-1. the HW2 model
-2. trained on shifted windows, no penalty
-3. trained on shifted windows with the penalty
-
-The second one is there so I can tell if a change comes from the penalty or just from the
-shifted data.
-
-To rerun the experiment (it takes about a minute):
-
-```sh
-.venv/bin/python -m training.hw3_experiment
-```
-
-The results are saved in `hw3/` and also show up in the app under Model, HW3 experiment.
-The code is in `training/hw3_experiment.py` and `training/train.py`.
-
-Test results, averaged over the 3 runs:
-
-| Version | Test accuracy | Train - val gap | Changed after shift | Val loss |
+| Model | Sees | Test accuracy | Test macro-F1 | Overfitting (train - val) |
 |---|---|---|---|---|
-| HW2 model | 88.9% | 8.6% | 11.8% | 1.61 |
-| Shift only | 87.9% | 10.1% | 8.3% | 0.89 |
-| Shift + penalty | 89.5% | 8.1% | 7.0% | 0.87 |
+| HW2 MLP (baseline) | no time structure | 88.9% | 0.60 | 8.6% |
+| CNN, dilations 1, 1, 1, 1 | 0.25 s | 87.9% | 0.64 | 3.6% |
+| TCN, dilations 1, 2, 4, 8 | 0.91 s | 88.5% | 0.70 | 2.6% |
+| TCN, dilations 2, 4, 8, 16 | 1.81 s | 92.0% | 0.73 | 3.9% |
+| TCN 1.81 s, magnitude (final) | 1.81 s | 95.0% | 0.83 | 1.4% |
 
-![HW3 loss curves](hw3/loss_curves.png)
+Each number is the mean of the three runs. The saved models in the app are single runs, so
+their scores differ a little (for example, the saved MLP on the Train tab has 89.7% test accuracy).
 
-The penalty lowered how often the answer changed after a shift, from 11.8% to 7.0%. Shifting
-also stopped the validation loss from going up, with or without the penalty. But test
-accuracy and the gap between training and validation pretty much stayed the same, so timing
-wasn't what was holding the model back. Most of the mistakes are still walking versus stairs,
-which might just look too similar from the wrist. Next I'd like to try adding the ankle sensor
-and a 1D CNN.
+The test set is only 5 people, so I also ran cross-validation by person over all 32 people.
+They were split into 8 groups of 4, and each group took a turn as the test set:
+
+| Model | Test accuracy | Test macro-F1 |
+|---|---|---|
+| HW2 MLP (baseline) | 84.4% | 0.56 |
+| CNN, sees 0.25 s | 89.4% | 0.68 |
+| TCN, sees 0.91 s | 92.0% | 0.74 |
+| TCN, sees 1.81 s | 92.7% | 0.76 |
+| TCN 1.81 s, centered (each window's average removed) | 92.9% | 0.77 |
+| TCN 1.81 s + an "other" class for non-study time | 82.1% | 0.75 |
+| TCN 1.81 s, magnitude (final) | 95.6% | 0.85 |
+
+The more of the walking cycle the network sees, the better it does, and using the magnitude
+helped more than anything else I tried. It beat the three-axis TCN in 7 of the 8 groups and was
+about the same in the last one, so it's the model the app uses. The "other" class caught about 73% of the
+non-study time but also called 14% of real activity "other," so I left it out. The magnitude TCN
+also overfits the least of all the models and has about a third of the MLP's weights. Its most
+common mistake is still calling walking "ascending stairs." In the saved model, 86 of the 200
+test windows with that mistake come from one participant.
 
 ## Running it
 
@@ -111,11 +110,45 @@ Then start the backend and the frontend in two terminals and open the address Vi
 npm run dev
 ```
 
-To retrain the Homework 2 model, run `.venv/bin/python -m training.train`.
+## Rerunning the experiments
+
+The trained weights are in `backend/model/` (`mlp.pt` for Homework 2, `tcn.pt` for Homework 4),
+and the windowed training data is in `training/cache/windows.npz`, so all of these run without
+the raw dataset:
+
+```sh
+.venv/bin/python -m training.train            # Homework 2 MLP
+.venv/bin/python -m training.hw3_experiment   # Homework 3, about a minute
+.venv/bin/python -m training.hw4_experiment   # Homework 4, about 15 minutes on a Mac GPU
+```
+
+The Homework 4 script uses the Mac GPU when one is available and the CPU otherwise (slower). It
+writes `hw4/results.json` and overwrites `backend/model/tcn.pt`. The models are in
+`training/model.py` and the training loop is in `training/train.py`.
+
+The cross-validation needs the raw dataset in `data/physionet/` (it reads the sex of each
+participant to balance the groups) and takes over an hour:
+
+```sh
+.venv/bin/python -m training.hw4_crossval
+```
+
+It writes `hw4/crossval.json` and picks up where it left off if it is stopped.
+
+## Homework 2 and 3
+
+The Homework 2 model is a small MLP: 1,200 inputs (400 samples x 3 axes) -> 64 -> 64 -> 4,
+with ReLU and dropout, trained with Adam and a class-weighted cross-entropy loss. I split the
+data by person: 22 for training, 5 for validation, and 5 for testing.
+
+For Homework 3, I thought the MLP was memorizing where in the window things happen, so I trained
+it on windows shifted in time with a penalty when the prediction changed. The penalty made the
+model less sensitive to timing, but accuracy stayed the same, which pointed me to a 1D CNN.
 
 ## Libraries
 
 React, Vite, Plotly, FastAPI, SQLite, PyTorch, NumPy, pandas, scikit-learn, and matplotlib.
+`DESIGN.md` explains the app's colors, layout, and writing choices.
 
 ## Data source
 
@@ -127,6 +160,6 @@ Karas, M., Urbanek, J., Crainiceanu, C., Harezlak, J., & Fadel, W. (2021).
 ## AI use
 
 I used AI coding tools throughout this project. Homework 1 was built with help from Codex. For
-Homeworks 2 and 3 I used Claude Code to help write the model, training, and app code, and to
-brainstorm and run the Homework 3 experiment. I chose the task, the model setup, and the
-Homework 3 idea, and I went through the code and results myself.
+Homeworks 2 to 4 I used Claude Code to help write the model, training, and app code, and to
+brainstorm and run the experiments. I chose the task, the models and experiments, and the app's
+features, and I went through the code and results myself.

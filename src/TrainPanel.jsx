@@ -70,8 +70,7 @@ export default function TrainPanel({ active, onBusy }) {
   return (
     <>
       <div className="overview-introduction">
-        <p>Retrain the network with different settings. Data, split, loss, optimizer, and early stopping (patience
-          15 epochs) are the same as for the saved model. Test scores are shown after training ends.</p>
+        <p>Retrain the HW2 MLP with different settings and compare it with the saved model. The final TCN was trained offline with <code>training/hw4_experiment.py</code> and is not changed here.</p>
       </div>
 
       <div className="train-layout">
@@ -152,8 +151,8 @@ export default function TrainPanel({ active, onBusy }) {
         </section>
       )}
 
-      <section className="chart-panel model-card" aria-label="Model used by Run model">
-        <h2>Model used by Run model</h2>
+      <section className="chart-panel model-card" aria-label="MLP used by Run model">
+        <h2>MLP used by Run model</h2>
         <p className="model-note">
           {state?.active_model === 'experiment'
             ? <>New model ({describe(state.active_settings)})</>

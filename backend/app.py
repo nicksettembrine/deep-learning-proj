@@ -8,7 +8,7 @@ import sqlite3
 
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend import trainer
@@ -163,6 +163,70 @@ def hw3_results():
     return json.loads(path.read_text())
 
 
+@app.get("/api/hw4")
+def hw4_results():
+    """HW4 model comparison runs (training/hw4_experiment.py), shown in the Model tab."""
+    path = PROJECT / "hw4" / "results.json"
+    if not path.is_file():
+        raise HTTPException(404, "No HW4 results yet. Run: python -m training.hw4_experiment")
+    return json.loads(path.read_text())
+
+
+@app.get("/api/hw4/crossval")
+def hw4_crossval():
+    """8-fold cross-validation by person over all 32 participants (training/hw4_crossval.py)."""
+    path = PROJECT / "hw4" / "crossval.json"
+    if not path.is_file():
+        raise HTTPException(404, "No cross-validation results yet. Run: python -m training.hw4_crossval")
+    return json.loads(path.read_text())
+
+
+@app.get("/api/hw4/examples")
+def hw4_examples():
+    """Test windows the TCN got right and wrong, for the Model tab (qualitative results)."""
+    return dict(hw4_example_windows())
+
+
+@lru_cache(maxsize=1)
+def hw4_example_windows():
+    """One typical correct window per activity and the four most common kinds of mistake.
+
+    "Typical" means the window whose confidence is the median for that group, so the examples are
+    neither the easiest nor the hardest cases. Only test participants are used.
+    """
+    import numpy as np
+    import torch
+    from training.data import CLASSES, CLASS_CODES, magnitude, scale_and_flatten
+    from training.train import CACHE, SPLIT_PATH
+
+    model, checkpoint = tcn_bundle()
+    cached = np.load(CACHE)
+    test = np.isin(cached["groups"], json.loads(SPLIT_PATH.read_text())["test"])
+    windows, y, people = cached["windows"][test], cached["y"][test], cached["groups"][test]
+    with torch.no_grad():
+        inputs = magnitude(windows) if checkpoint.get("magnitude") else windows
+        probs = torch.softmax(model(torch.from_numpy(scale_and_flatten(inputs, checkpoint["mean"], checkpoint["std"]))), 1).numpy()
+    pred = probs.argmax(1)
+
+    def typical(mask):
+        idx = np.flatnonzero(mask)
+        conf = probs[idx, pred[idx]]
+        return int(idx[np.argsort(conf)[len(idx) // 2]])
+
+    def describe(i):
+        return {"person": str(people[i]), "true": CLASSES[CLASS_CODES[y[i]]], "pred": CLASSES[CLASS_CODES[pred[i]]],
+                "probs": [round(float(v), 3) for v in probs[i]],
+                # 50 Hz magnitude in g, 200 points, for a small plot of the 4-second window.
+                "vm": np.round(np.linalg.norm(windows[i][::2], axis=1), 3).tolist()}
+
+    right = [describe(typical((y == c) & (pred == c))) for c in range(len(CLASS_CODES))]
+    pairs = [(t, q) for t in range(4) for q in range(4) if t != q]
+    common = sorted(pairs, key=lambda tq: -np.sum((y == tq[0]) & (pred == tq[1])))[:4]
+    wrong = [dict(describe(typical((y == t) & (pred == q))), count=int(np.sum((y == t) & (pred == q))))
+             for t, q in common if np.any((y == t) & (pred == q))]
+    return {"classes": [CLASSES[c] for c in CLASS_CODES], "right": right, "wrong": wrong, "model": checkpoint["name"]}
+
+
 @lru_cache(maxsize=1)
 def per_person_scores():
     """Agreement for each test participant in the viewer, computed exactly as the Data Viewer does."""
@@ -177,55 +241,164 @@ def per_person_scores():
     return rows
 
 
-@app.post("/api/recordings/{recording_id}/predict")
-def predict(recording_id: str):
-    """Run model button: uses the saved model, or the Train-tab experiment if one is in use."""
-    return predict_recording(recording_id)
+MODELS = ("mlp", "tcn")   # HW2 MLP, HW4 dilated CNN (TCN)
+CLASS_NAMES = {1: "Walking", 2: "Descending stairs", 3: "Ascending stairs", 4: "Driving", 99: "Other"}
 
 
-def predict_recording(recording_id, use_saved=False):
-    """Classify every back-to-back (non-overlapping) 4-second left-wrist window of one recording.
+def model_classes(used):
+    """Activity codes the model outputs, and whether it expects magnitude windows.
 
-    Uses the same window cutting and scaling as training (training/data.py), with the
-    training-set mean and standard deviation stored in the model file.
-    """
-    import numpy as np
+    The HW2 MLP always outputs the four activities from x, y and z. The TCN checkpoint records
+    its own codes and whether it was trained on the magnitude of (x, y, z)."""
+    if used != "tcn":
+        return [1, 2, 3, 4], False
+    _, checkpoint = tcn_bundle()
+    return list(checkpoint.get("class_codes", [1, 2, 3, 4])), bool(checkpoint.get("magnitude", False))
+
+
+@lru_cache(maxsize=1)
+def tcn_bundle():
+    """Load the HW4 TCN once (written by training/hw4_experiment.py)."""
+    path = MODEL_DIR / "tcn.pt"
+    if not path.is_file():
+        raise HTTPException(503, "No TCN found. Run: python -m training.hw4_experiment")
     import torch
-    from training.data import CLASS_CODES, CLASSES, WINDOW, make_windows, scale_and_flatten
+    from training.model import TemporalConvNet
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    model = TemporalConvNet(checkpoint["dilations"], n_classes=len(checkpoint.get("class_codes", [1, 2, 3, 4])),
+                            in_channels=checkpoint.get("in_channels", 3))
+    model.load_state_dict(checkpoint["state_dict"])
+    model.eval()
+    return model, checkpoint
 
+
+def pick_model(name, use_saved=False):
+    """(model, mean, std, label) for "mlp" or "tcn". A Train-tab experiment replaces the MLP while in use."""
+    if name not in MODELS:
+        raise HTTPException(422, f"Unknown model {name!r}. Choose one of: {', '.join(MODELS)}.")
+    if name == "tcn":
+        model, checkpoint = tcn_bundle()
+        return model, checkpoint["mean"], checkpoint["std"], "tcn"
+    experiment = None if use_saved else trainer.active_experiment()
+    if experiment:
+        model, mean, std = experiment
+        return model, mean, std, "experiment"
+    model, checkpoint = model_bundle()
+    return model, checkpoint["mean"], checkpoint["std"], "saved"
+
+
+@app.post("/api/recordings/{recording_id}/predict")
+def predict(recording_id: str, model: str = "tcn"):
+    """Run model button for a test participant."""
+    return predict_recording(recording_id, model_name=model)
+
+
+def predict_recording(recording_id, use_saved=False, model_name="mlp"):
+    """Predict every window of a stored test participant's wrist signal."""
+    import numpy as np
     recording_bounds(recording_id)  # 404 for unknown recordings
     sample = SAMPLES_DIR / f"{recording_id}.npz"
     if not sample.is_file():
         raise HTTPException(404, "No wrist signal stored for this recording. Re-run scripts/preprocess.py.")
     data = np.load(sample)
-    xyz, activity, fs = data["xyz"], data["activity"], int(data["fs"])
+    return predict_signal(data["xyz"], data["activity"], int(data["fs"]), model_name, use_saved)
 
-    experiment = None if use_saved else trainer.active_experiment()
-    if experiment:
-        model, mean, std = experiment
-    else:
-        model, checkpoint = model_bundle()
-        mean, std = checkpoint["mean"], checkpoint["std"]
+
+def predict_signal(xyz, activity, fs, model_name="mlp", use_saved=False):
+    """Classify every back-to-back (non-overlapping) 4-second window of a 100 Hz wrist signal.
+
+    Uses the same window cutting and scaling as training (training/data.py), with the
+    training-set mean and standard deviation stored with the model. activity may be None
+    (an uploaded file without labels); then no agreement is computed.
+    """
+    import torch
+    from training.data import CLASS_CODES, CLASSES, WINDOW, magnitude, make_windows, scale_and_flatten
+
+    model, mean, std, used = pick_model(model_name, use_saved)
+    codes, use_magnitude = model_classes(used)
     windows, _, starts = make_windows(xyz, step=WINDOW)              # step = 400: no overlap
+    if use_magnitude:   # the model was trained on the length of (x, y, z) at each sample
+        windows = magnitude(windows)
     inputs = scale_and_flatten(windows, mean, std)
     with torch.no_grad():
         probs = torch.softmax(model(torch.from_numpy(inputs)), dim=1).numpy()   # logits -> probabilities
 
     results, correct, scored = [], 0, 0
     for start, p in zip(starts, probs):
-        labels = activity[start:start + WINDOW]
-        # A window has a single true class only if all its samples share one studied activity.
-        true = int(labels[0]) if (labels == labels[0]).all() and labels[0] in CLASS_CODES else None
-        pred = CLASS_CODES[int(p.argmax())]
+        true = None
+        if activity is not None:
+            labels = activity[start:start + WINDOW]
+            # A window has a single true class only if all its samples share one studied activity.
+            true = int(labels[0]) if (labels == labels[0]).all() and labels[0] in CLASS_CODES else None
+        pred = codes[int(p.argmax())]
         if true is not None:
             scored += 1
             correct += int(pred == true)
         results.append({"start": round(start / fs, 2), "end": round((start + WINDOW) / fs, 2),
                         "pred": pred, "true": true, "probs": [round(float(v), 4) for v in p]})
-    return {"classes": [CLASSES[c] for c in CLASS_CODES], "class_codes": CLASS_CODES,
-            "model": "experiment" if experiment else "saved",
-            "windows": results, "scored_windows": scored, "correct": correct,
+    return {"classes": [CLASS_NAMES[c] for c in codes], "class_codes": codes,
+            "model": used, "windows": results, "scored_windows": scored, "correct": correct,
             "accuracy": round(correct / scored, 4) if scored else None}
+
+
+# ---------------------------------------------------------------------------
+# HW4: upload a wrist recording (CSV) and run a model on it.
+# ---------------------------------------------------------------------------
+MAX_UPLOAD_MB = 50
+MAX_SAMPLES = 2 * 60 * 60 * 100      # 2 hours at 100 Hz
+
+
+@app.post("/api/upload")
+async def upload(request: Request, model: str = "tcn"):
+    """Body: CSV text with x, y, z columns (or lw_x, lw_y, lw_z) in g at 100 Hz, and an optional
+    activity column with the dataset's codes. Returns the signal for plotting plus predictions."""
+    import io
+    import numpy as np
+    import pandas as pd
+
+    body = await request.body()
+    if len(body) > MAX_UPLOAD_MB * 1024 * 1024:
+        raise HTTPException(413, f"The file is larger than {MAX_UPLOAD_MB} MB.")
+    try:
+        table = pd.read_csv(io.BytesIO(body))
+    except Exception:
+        raise HTTPException(422, "Could not read the file as a CSV table.")
+    columns = {c.strip().lower(): c for c in table.columns}
+    axes = next((names for names in (["x", "y", "z"], ["lw_x", "lw_y", "lw_z"]) if all(n in columns for n in names)), None)
+    if axes is None:
+        raise HTTPException(422, "The CSV needs columns named x, y and z (or lw_x, lw_y and lw_z).")
+    xyz = table[[columns[n] for n in axes]].apply(pd.to_numeric, errors="coerce")
+    if xyz.isna().any().any():
+        raise HTTPException(422, "The x, y and z columns must contain only numbers (in g), with no blanks.")
+    xyz = xyz.to_numpy(np.float32)
+    if len(xyz) < 400:
+        raise HTTPException(422, f"The recording has {len(xyz)} rows. It needs at least 400 (4 seconds at 100 Hz).")
+    if len(xyz) > MAX_SAMPLES:
+        raise HTTPException(422, "The recording is longer than 2 hours at 100 Hz.")
+    if np.abs(xyz).max() > 16:
+        raise HTTPException(422, "Some values are larger than 16 g. Check that the units are g, not m/s².")
+    activity = None
+    if "activity" in columns:
+        activity = pd.to_numeric(table[columns["activity"]], errors="coerce").fillna(99).to_numpy(np.int16)
+
+    result = predict_signal(xyz, activity, 100, model)
+    # The signal for plotting, like the viewer's files: 25 Hz block means, in milli-g.
+    n = len(xyz) // 4 * 4
+    blocks = xyz[:n].reshape(-1, 4, 3).mean(axis=1)
+    result["signal"] = {"fs": 25, "duration_s": len(xyz) / 100,
+                        "vm": np.round(np.linalg.norm(blocks, axis=1) * 1000).astype(int).tolist(),
+                        "xyz": {a: np.round(blocks[:, i] * 1000).astype(int).tolist() for i, a in enumerate("xyz")}}
+    result["has_labels"] = activity is not None
+    # True-label segments (seconds), drawn as the activity band when the file has labels.
+    segments = []
+    if activity is not None:
+        names = {1: "Walking", 2: "Descending stairs", 3: "Ascending stairs", 4: "Driving", 77: "Clapping", 99: "Non-study"}
+        change = np.flatnonzero(np.diff(activity)) + 1
+        for a, b in zip(np.r_[0, change], np.r_[change, len(activity)]):
+            code = int(activity[a]) if int(activity[a]) in names else 99
+            segments.append({"start": a / 100, "end": b / 100, "code": code, "label": names[code]})
+    result["segments"] = segments
+    return result
 
 
 # ---------------------------------------------------------------------------
