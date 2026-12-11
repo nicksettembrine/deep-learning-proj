@@ -57,3 +57,6 @@ hw3/*.pdf
 
 # Cache made by the cross-validation script, which also needs the raw dataset.
 training/cache/windows_other.npz
+
+# Personal design notes
+DESIGN.md

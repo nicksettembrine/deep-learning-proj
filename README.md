@@ -148,7 +148,6 @@ model less sensitive to timing, but accuracy stayed the same, which pointed me t
 ## Libraries
 
 React, Vite, Plotly, FastAPI, SQLite, PyTorch, NumPy, pandas, scikit-learn, and matplotlib.
-`DESIGN.md` explains the app's colors, layout, and writing choices.
 
 ## Data source
 
